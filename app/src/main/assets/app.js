@@ -18,9 +18,9 @@ en:{app:'Prayer Tracker',home:'Home',stats:'Statistics',settings:'Settings',toda
  data:'Data',export:'Export data',import:'Import data',about:'About',developer:'Developer',clear:'Clear all data',
  conflictTitle:'Data conflict',conflictBody:'{n} days have different statuses than your current data. What would you like to do?',useImported:'Use imported',keepMine:'Keep my data',cancel:'Cancel',
  clearTitle:'Clear all data?',clearBody:'All logs will be deleted from this device. This can’t be undone.',del:'Delete',imported:'Import complete',invalid:'Invalid file',permDenied:'Notifications are not allowed',
- reminderMsg:'Don’t forget to log today’s prayers',devName:'Ahmad Khalel',bio:'Visual identity and personal website designer. I turn ideas into a clear, consistent visual presence, with identities and sites that help projects look professional.',version:'Version',close:'Close',noData:'No data'}
+ reminderMsg:'Don’t forget to log today’s prayers',devName:'Ahmad Khaleel',bio:'Visual identity and personal website designer. I turn ideas into a clear, consistent visual presence, with identities and sites that help projects look professional.',version:'Version',close:'Close',noData:'No data'}
 };
-const AB=window.AndroidBridge||null,LINKS={share:'',rate:'',update:''},MAIL='Ahmd_Khleel@proton.me',WA='963964682330',VERSION='1.2.0',d=S.load(),set=d.settings,save=()=>{S.save(d);syncDay()};
+const AB=window.AndroidBridge||null,LINKS={share:'',rate:'',update:''},MAIL='Ahmd_Khleel@proton.me',WA='963964682330',VERSION='1.2.1',d=S.load(),set=d.settings,save=()=>{S.save(d);syncDay()};
 let sel=new Date(),exp=false,mode='month',anchor=new Date(),view='home';sel.setHours(0,0,0,0);
 const LG=()=>set.lang==='auto'?((navigator.language||'en').toLowerCase().startsWith('ar')?'ar':'en'):set.lang,t=k=>T[LG()][k]||k,L=()=>LG()==='ar'?'ar-EG':'en',num=n=>n.toLocaleString(L());
 const addD=(dt,n)=>new Date(dt.getFullYear(),dt.getMonth(),dt.getDate()+n),hij=()=>set.hijri||(set.hijri={show:true,adj:0,ov:[]});

@@ -110,3 +110,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 .handle{display:inline-block;direction:ltr;padding:6px 16px;border-radius:9999px;background:color-mix(in srgb,var(--accent-brand) 18%,transparent);color:var(--accent-brand);font-weight:600}
 .pill.mail{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;text-decoration:none}
 a.pill{display:flex;align-items:center;justify-content:center}
+
+.dialog>*{flex-shrink:0}.photo{aspect-ratio:1/1}.dialog>.row{border-radius:20px}
+.mrect{border-radius:9999px;height:52px;min-height:52px;padding:0 12px;gap:0;line-height:1.25}
+.mrect b{font-size:15px}.mrect .tag{background:none;padding:0;font-size:11px;line-height:1.2}
