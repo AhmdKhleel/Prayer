@@ -1,6 +1,6 @@
 const Store=(()=>{
 const KEY='prayer-tracker:v1',P=['fajr','dhuhr','asr','maghrib','isha'],ST=['done','makeup','missed'],DATE=/^\d{4}-\d{2}-\d{2}$/;
-const def=()=>({logs:{},settings:{lang:'auto',theme:'dark',rule:'perf',reminder:false,rtime:'21:00',accent:'#C96F4F',hijri:{show:true,adj:0,ov:[]}}});
+const def=()=>({logs:{},settings:{lang:'auto',theme:'dark',rule:'perf',reminder:false,rtime:'21:00',onboarded:false,since:'',missedUpTo:'',accent:'#C96F4F',hijri:{show:true,adj:0,ov:[]}}});
 const AB=()=>window.AndroidBridge||null;
 function load(){
   let raw=null;try{raw=localStorage.getItem(KEY)}catch(e){}
@@ -16,11 +16,11 @@ const fromKey=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)
 const fmt=(d,o,hijri,loc)=>new Intl.DateTimeFormat(loc+(hijri?'-u-ca-islamic':''),o).format(d);
 // rule: 'perf' = Performance only, 'both' = Performance + Makeup
 function stats(d,from,to,rule){
-  const per={},tot={done:0,makeup:0,missed:0,unlogged:0},today=new Date();today.setHours(0,0,0,0);
+  const per={},tot={done:0,makeup:0,missed:0,unlogged:0},today=new Date();today.setHours(0,0,0,0);const sn=d.settings.since?fromKey(d.settings.since):null;
   P.forEach(p=>per[p]={done:0,makeup:0,missed:0,unlogged:0});
   // every prayer slot up to today counts; slots with no status are "unlogged"
   for(let dt=new Date(from);dt<=to;dt.setDate(dt.getDate()+1)){
-    const l=d.logs[key(dt)]||{},past=dt<=today;
+    const l=d.logs[key(dt)]||{},past=dt<=today&&(!sn||dt>=sn);
     for(const p of P){const s=l[p]||(past?'unlogged':null);if(s){per[p][s]++;tot[s]++}}
   }
   const pct=o=>{const n=o.done+o.makeup+o.missed+o.unlogged;return n?Math.round((o.done+(rule==='both'?o.makeup:0))/n*100):0};

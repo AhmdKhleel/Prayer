@@ -63,10 +63,18 @@ class AndroidBridge(private val a: MainActivity) {
     @JavascriptInterface fun setReminder(on: Boolean, title: String, body: String, hour: Int, minute: Int) {
         prefs.edit().putBoolean("rem", on).putString("title", title).putString("body", body)
             .putInt("h", hour).putInt("m", minute).apply()
-        if (on && Build.VERSION.SDK_INT >= 33 &&
-            a.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
-            a.runOnUiThread { a.requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 1) }
-        }
+        if (on) a.runOnUiThread { a.askNotif() }
         Reminder.schedule(a)
+    }
+
+    @JavascriptInterface fun testNotify() {
+        a.runOnUiThread { a.askNotif() }
+        Reminder.notifyNow(a, true)
+    }
+
+    @JavascriptInterface fun openNotifSettings() {
+        val i = Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+            .putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, a.packageName)
+        a.runOnUiThread { a.startActivity(i) }
     }
 }

@@ -53,7 +53,7 @@
 <main class="app">
   <section id="home" class="view on">
     <header class="topbar">
-      <div class="brand"><span class="app-icon"></span><span data-i18n="app"></span></div>
+      <div class="brand"><span class="brandbox" data-i18n="app"></span></div>
       <div class="bgrp">
         <button class="cib" id="btn-today" data-i18n-aria="today"><i data-ic="today"></i></button>
         <button class="cib" id="btn-opts" data-i18n-aria="options"><i data-ic="dots"></i></button>
@@ -64,6 +64,7 @@
     <div class="card cal" id="cal"></div>
     <h3 class="label"><span id="dlabel"></span><span class="tag" id="hlabel"></span></h3>
     <div class="group" id="plist"></div>
+    <p class="muted c" id="fnote" hidden data-i18n="futureLocked"></p>
   </section>
 
   <section id="stats" class="view">
@@ -92,6 +93,7 @@
       <button class="row" data-act="rule"><i data-ic="check"></i><span class="grow" data-i18n="rule"></span><span class="val" id="v-rule"></span><i data-ic="chevron mirror"></i></button>
       <label class="row"><i data-ic="bell"></i><span class="grow"><span data-i18n="reminder"></span><small data-i18n="reminderHelp"></small></span><input type="checkbox" class="tg" id="t-rem"></label>
       <button class="row" data-act="rtime"><i data-ic="clock"></i><span class="grow" data-i18n="reminderTime"></span><span class="val" id="v-rtime"></span><i data-ic="chevron mirror"></i></button>
+      <button class="row" id="r-ntest" data-act="ntest" hidden><i data-ic="bell"></i><span class="grow" data-i18n="ntest"></span></button>
     </div>
     <p class="label" data-i18n="data"></p>
     <div class="group">
@@ -106,6 +108,7 @@
       <button class="row" data-act="rate"><i data-ic="star"></i><span class="grow" data-i18n="rate"></span></button>
       <button class="row" data-act="update"><i data-ic="refresh"></i><span class="grow" data-i18n="update"></span></button>
       <button class="row" data-act="report"><i data-ic="msg"></i><span class="grow" data-i18n="report"></span><i data-ic="chevron mirror"></i></button>
+      <button class="row" data-act="welcome"><i data-ic="star"></i><span class="grow" data-i18n="showWelcome"></span></button>
     </div>
     <div class="group">
       <button class="row" data-act="dev"><i data-ic="user"></i><span class="grow" data-i18n="developer"></span><i data-ic="chevron mirror"></i></button>

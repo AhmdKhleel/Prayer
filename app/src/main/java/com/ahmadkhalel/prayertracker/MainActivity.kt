@@ -1,6 +1,9 @@
 package com.ahmadkhalel.prayertracker
 
+import android.Manifest
 import android.annotation.SuppressLint
+import android.content.pm.PackageManager
+import android.os.Build
 import android.content.Intent
 import android.graphics.Color
 import android.net.Uri
@@ -25,6 +28,17 @@ class MainActivity : AppCompatActivity() {
     private val pick = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { r ->
         chooser?.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(r.resultCode, r.data))
         chooser = null
+    }
+
+    private val notifPerm = registerForActivityResult(ActivityResultContracts.RequestPermission()) { ok ->
+        if (!ok) web.evaluateJavascript("window.notifDenied&&window.notifDenied()", null)
+    }
+
+    /** Asks for the notification permission (Android 13+) when it is not granted yet. */
+    fun askNotif() {
+        if (Build.VERSION.SDK_INT >= 33 &&
+            checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED)
+            notifPerm.launch(Manifest.permission.POST_NOTIFICATIONS)
     }
 
     @SuppressLint("SetJavaScriptEnabled")

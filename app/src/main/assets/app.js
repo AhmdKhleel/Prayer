@@ -3,7 +3,13 @@ const S=Store,P=S.PRAYERS,$=(s,r=document)=>r.querySelector(s),$$=(s,r=document)
 const T={
 ar:{app:'متتبع الصلاة',home:'الرئيسية',stats:'الإحصائيات',settings:'الإعدادات',today:'اليوم',expand:'توسيع التقويم',prev:'السابق',next:'التالي',back:'رجوع',
  fajr:'الفجر',dhuhr:'الظهر',asr:'العصر',maghrib:'المغرب',isha:'العشاء',done:'أداء',makeup:'قضاء',missed:'تفويت',
- monthly:'شهري',annual:'سنوي',unlogged:'غير مسجلة',auto:'تلقائي',hijri:'التاريخ الهجري',hijriShow:'إظهار التاريخ الهجري',hijriAdj:'تقديم أو تأخير (بالأيام)',hijriMonths:'بداية الشهر الهجري',hijriMonthsHelp:'حدّد تاريخ بداية الشهر الهجري بالميلادي. النهاية اختيارية، وإن تركتها فارغة يستمر الشهر 30 يومًا.',hijriStart:'تاريخ البداية',hijriEnd:'تاريخ النهاية (اختياري)',add:'إضافة',on:'مفعّل',off:'متوقف',report:'إبلاغ عن مشكلة أو اقتراح ميزة',reportHint:'اكتب مشكلتك أو فكرتك هنا…',sendMail:'إرسال عبر الإيميل',sendWa:'إرسال عبر واتساب',reportEmpty:'اكتب رسالتك أولاً',reportIntro:'مرحبًا، لدي ملاحظة على تطبيق متتبع الصلاة:',reminderTime:'وقت التذكير',pickMonth:'اختر الشهر',pickYear:'اختر السنة',save:'حفظ',devCta:'تحتاج موقعًا شخصيًا أو تطبيقًا؟ تواصل مع المطور',options:'خيارات',markAll:'تحديد الكل كأداء',clearDay:'مسح هذا اليوم',share:'مشاركة التطبيق',rate:'تقييم التطبيق',update:'التحقق من التحديثات',rateHelp:'اضغط على نجمة لتقييم التطبيق',rateThanks:'شكرًا لتقييمك! تم حفظه على جهازك',shareText:'تتبّع صلواتك اليومية مع متتبع الصلاة',copied:'تم نسخ الرابط',checking:'جارٍ التحقق…',upToDate:'أنت تستخدم أحدث إصدار',updAvail:'يتوفر إصدار جديد',updNow:'تحديث الآن',updErr:'تعذر التحقق من التحديثات',accent:'لون التطبيق',exportHelp:'اختر نوع الملف',role:'مصمم هويات بصرية ومواقع',ruleA:'الأداء فقط',ruleB:'الأداء + القضاء',prayers:'الصلوات',
+ monthly:'شهري',annual:'سنوي',unlogged:'غير مسجلة',auto:'تلقائي',skip:'تخطي',start:'ابدأ',showWelcome:'عرض شاشة الترحيب',futureLocked:'لا يمكن تسجيل الأيام القادمة',notifOff:'الإشعارات غير مفعّلة، فعّلها لهذا التطبيق من الإعدادات',ntest:'اختبار الإشعار',
+ ob:[['app','أهلاً بك في متتبع الصلاة','سجّل صلواتك الخمس يوميًا بهدوء وبساطة، وتابع التزامك مع الوقت.'],
+ ['check','سجّل كل صلاة','لكل صلاة ثلاث حالات: أداء وقضاء وتفويت. اضغط على الحالة لتسجيلها، واضغط عليها مرة أخرى لإلغائها.'],
+ ['today','تقويم بتاريخين','يعرض التقويم التاريخ الميلادي والهجري معًا، وتظهر تحت كل يوم خمس نقاط ملونة لحالة صلواتك. يمكنك ضبط التاريخ الهجري من الإعدادات.'],
+ ['chart','إحصائيات واضحة','تابع التزامك شهريًا أو سنويًا بنسبة مئوية ورسم دائري وشريط لكل صلاة، مع خيار احتساب الأداء فقط أو الأداء والقضاء.'],
+ ['bell','تذكير ذكي','يذكّرك التطبيق في الوقت الذي تختاره إن بقيت صلوات غير مسجلة، والصلوات التي لا تسجّلها حتى نهاية اليوم تُحسب تفويتًا تلقائيًا.'],
+ ['palette','خصوصيتك وتخصيصك','بياناتك محفوظة على جهازك فقط ويعمل التطبيق بدون إنترنت. غيّر اللغة والثيم واللون، وصدّر نسخة احتياطية متى شئت.']],hijri:'التاريخ الهجري',hijriShow:'إظهار التاريخ الهجري',hijriAdj:'تقديم أو تأخير (بالأيام)',hijriMonths:'بداية الشهر الهجري',hijriMonthsHelp:'حدّد تاريخ بداية الشهر الهجري بالميلادي. النهاية اختيارية، وإن تركتها فارغة يستمر الشهر 30 يومًا.',hijriStart:'تاريخ البداية',hijriEnd:'تاريخ النهاية (اختياري)',add:'إضافة',on:'مفعّل',off:'متوقف',report:'إبلاغ عن مشكلة أو اقتراح ميزة',reportHint:'اكتب مشكلتك أو فكرتك هنا…',sendMail:'إرسال عبر الإيميل',sendWa:'إرسال عبر واتساب',reportEmpty:'اكتب رسالتك أولاً',reportIntro:'مرحبًا، لدي ملاحظة على تطبيق متتبع الصلاة:',reminderTime:'وقت التذكير',pickMonth:'اختر الشهر',pickYear:'اختر السنة',save:'حفظ',devCta:'تحتاج موقعًا شخصيًا أو تطبيقًا؟ تواصل مع المطور',options:'خيارات',markAll:'تحديد الكل كأداء',clearDay:'مسح هذا اليوم',share:'مشاركة التطبيق',rate:'تقييم التطبيق',update:'التحقق من التحديثات',rateHelp:'اضغط على نجمة لتقييم التطبيق',rateThanks:'شكرًا لتقييمك! تم حفظه على جهازك',shareText:'تتبّع صلواتك اليومية مع متتبع الصلاة',copied:'تم نسخ الرابط',checking:'جارٍ التحقق…',upToDate:'أنت تستخدم أحدث إصدار',updAvail:'يتوفر إصدار جديد',updNow:'تحديث الآن',updErr:'تعذر التحقق من التحديثات',accent:'لون التطبيق',exportHelp:'اختر نوع الملف',role:'مصمم هويات بصرية ومواقع',ruleA:'الأداء فقط',ruleB:'الأداء + القضاء',prayers:'الصلوات',
  general:'عام',language:'اللغة',appearance:'المظهر',light:'فاتح',dark:'داكن',system:'النظام',
  tracking:'التتبع',rule:'طريقة حساب الالتزام',reminder:'تذكير نهاية اليوم',reminderHelp:'إشعار في الوقت الذي تختاره إذا بقيت صلوات غير مسجلة',
  data:'البيانات',export:'تصدير البيانات',import:'استيراد البيانات',about:'حول',developer:'المطور',clear:'مسح كل البيانات',
@@ -12,7 +18,13 @@ ar:{app:'متتبع الصلاة',home:'الرئيسية',stats:'الإحصائ�
  reminderMsg:'لا تنسَ تسجيل صلواتك اليوم',devName:'أحمد خليل',bio:'مصمم هويات بصرية ومواقع شخصية. أحوّل الأفكار إلى حضور بصري واضح ومتناسق، وأبني هويات ومواقع تساعد المشاريع على الظهور باحترافية.',version:'الإصدار',close:'إغلاق',noData:'لا توجد بيانات'},
 en:{app:'Prayer Tracker',home:'Home',stats:'Statistics',settings:'Settings',today:'Today',expand:'Expand calendar',prev:'Previous',next:'Next',back:'Back',
  fajr:'Fajr',dhuhr:'Dhuhr',asr:'Asr',maghrib:'Maghrib',isha:'Isha',done:'Performance',makeup:'Makeup',missed:'Missed',
- monthly:'Monthly',annual:'Annual',unlogged:'Unlogged',auto:'Auto',hijri:'Hijri date',hijriShow:'Show Hijri date',hijriAdj:'Shift (days)',hijriMonths:'Hijri month start',hijriMonthsHelp:'Set the Gregorian date a Hijri month starts on. The end is optional; if empty the month lasts 30 days.',hijriStart:'Start date',hijriEnd:'End date (optional)',add:'Add',on:'On',off:'Off',report:'Report a problem or suggest a feature',reportHint:'Write your problem or idea here…',sendMail:'Send by email',sendWa:'Send via WhatsApp',reportEmpty:'Write your message first',reportIntro:'Hello, I have feedback about Prayer Tracker:',reminderTime:'Reminder time',pickMonth:'Choose month',pickYear:'Choose year',save:'Save',devCta:'Need a personal website or an app? Get in touch with the developer.',options:'Options',markAll:'Mark all as performed',clearDay:'Clear this day',share:'Share app',rate:'Rate app',update:'Check for updates',rateHelp:'Tap a star to rate the app',rateThanks:'Thanks for rating! Saved on your device',shareText:'Track your daily prayers with Prayer Tracker',copied:'Link copied',checking:'Checking…',upToDate:'You’re on the latest version',updAvail:'A new version is available',updNow:'Update now',updErr:'Couldn’t check for updates',accent:'App color',exportHelp:'Choose a file type',role:'Visual Identity & Web Designer',ruleA:'Performance only',ruleB:'Performance + Makeup',prayers:'Prayers',
+ monthly:'Monthly',annual:'Annual',unlogged:'Unlogged',auto:'Auto',skip:'Skip',start:'Get started',showWelcome:'Show welcome screen',futureLocked:'Future days can’t be logged',notifOff:'Notifications are off. Turn them on for this app in Settings',ntest:'Test notification',
+ ob:[['app','Welcome to Prayer Tracker','Log your five daily prayers calmly and simply, and follow your consistency over time.'],
+ ['check','Log every prayer','Each prayer has three states: Performance, Makeup and Missed. Tap a state to log it, tap it again to undo.'],
+ ['today','A calendar with two dates','See Gregorian and Hijri dates together, with five colored dots under each day showing your prayers. Adjust the Hijri date in Settings.'],
+ ['chart','Clear statistics','Follow your consistency monthly or yearly with a percentage, a donut chart and a bar for each prayer, counting Performance only or Performance + Makeup.'],
+ ['bell','Smart reminder','Get a reminder at the time you choose if prayers are still unlogged. Prayers you don’t log by the end of the day are marked Missed automatically.'],
+ ['palette','Your privacy, your style','Your data stays on your device and the app works offline. Change the language, theme and color, and export a backup any time.']],hijri:'Hijri date',hijriShow:'Show Hijri date',hijriAdj:'Shift (days)',hijriMonths:'Hijri month start',hijriMonthsHelp:'Set the Gregorian date a Hijri month starts on. The end is optional; if empty the month lasts 30 days.',hijriStart:'Start date',hijriEnd:'End date (optional)',add:'Add',on:'On',off:'Off',report:'Report a problem or suggest a feature',reportHint:'Write your problem or idea here…',sendMail:'Send by email',sendWa:'Send via WhatsApp',reportEmpty:'Write your message first',reportIntro:'Hello, I have feedback about Prayer Tracker:',reminderTime:'Reminder time',pickMonth:'Choose month',pickYear:'Choose year',save:'Save',devCta:'Need a personal website or an app? Get in touch with the developer.',options:'Options',markAll:'Mark all as performed',clearDay:'Clear this day',share:'Share app',rate:'Rate app',update:'Check for updates',rateHelp:'Tap a star to rate the app',rateThanks:'Thanks for rating! Saved on your device',shareText:'Track your daily prayers with Prayer Tracker',copied:'Link copied',checking:'Checking…',upToDate:'You’re on the latest version',updAvail:'A new version is available',updNow:'Update now',updErr:'Couldn’t check for updates',accent:'App color',exportHelp:'Choose a file type',role:'Visual Identity & Web Designer',ruleA:'Performance only',ruleB:'Performance + Makeup',prayers:'Prayers',
  general:'General',language:'Language',appearance:'Appearance',light:'Light',dark:'Dark',system:'System',
  tracking:'Tracking',rule:'Compliance calculation',reminder:'End-of-day reminder',reminderHelp:'A notification at your chosen time if prayers are still unlogged',
  data:'Data',export:'Export data',import:'Import data',about:'About',developer:'Developer',clear:'Clear all data',
@@ -20,7 +32,7 @@ en:{app:'Prayer Tracker',home:'Home',stats:'Statistics',settings:'Settings',toda
  clearTitle:'Clear all data?',clearBody:'All logs will be deleted from this device. This can’t be undone.',del:'Delete',imported:'Import complete',invalid:'Invalid file',permDenied:'Notifications are not allowed',
  reminderMsg:'Don’t forget to log today’s prayers',devName:'Ahmad Khaleel',bio:'Visual identity and personal website designer. I turn ideas into a clear, consistent visual presence, with identities and sites that help projects look professional.',version:'Version',close:'Close',noData:'No data'}
 };
-const AB=window.AndroidBridge||null,LINKS={share:'',rate:'',update:''},MAIL='Ahmd_Khleel@proton.me',WA='963964682330',VERSION='1.2.1',d=S.load(),set=d.settings,save=()=>{S.save(d);syncDay()};
+const AB=window.AndroidBridge||null,LINKS={share:'',rate:'',update:''},MAIL='Ahmd_Khleel@proton.me',WA='963964682330',VERSION='2.0.0',d=S.load(),set=d.settings,save=()=>{S.save(d);syncDay()};
 let sel=new Date(),exp=false,mode='month',anchor=new Date(),view='home';sel.setHours(0,0,0,0);
 const LG=()=>set.lang==='auto'?((navigator.language||'en').toLowerCase().startsWith('ar')?'ar':'en'):set.lang,t=k=>T[LG()][k]||k,L=()=>LG()==='ar'?'ar-EG':'en',num=n=>n.toLocaleString(L());
 const addD=(dt,n)=>new Date(dt.getFullYear(),dt.getMonth(),dt.getDate()+n),hij=()=>set.hijri||(set.hijri={show:true,adj:0,ov:[]});
@@ -86,12 +98,13 @@ function renderCal(){
   const c=$('#cal');c.innerHTML=h;c.classList.toggle('exp',exp);
 }
 function renderList(){
-  const l=d.logs[S.key(sel)]||{};
+  const l=d.logs[S.key(sel)]||{},fut=isFut(sel);$('#fnote').hidden=!fut;
   $('#dlabel').textContent=S.fmt(sel,{weekday:'long',day:'numeric',month:'long'},0,L());
   const hl=$('#hlabel');hl.hidden=!hij().show;hl.textContent=H(sel).full;
-  $('#plist').innerHTML=P.map(p=>`<div class="row pr"><span class="pname">${t(p)}</span>${['done','makeup','missed'].map(s=>`<button class="pp${l[p]===s?' on':''}" data-p="${p}" data-s="${s}" aria-pressed="${l[p]===s}">${t(s)}</button>`).join('')}</div>`).join('');
+  $('#plist').innerHTML=P.map(p=>`<div class="row pr"><span class="pname">${t(p)}</span>${['done','makeup','missed'].map(s=>`<button class="pp${l[p]===s?' on':''}" data-p="${p}" data-s="${s}" aria-pressed="${l[p]===s}"${fut?' disabled':''}>${t(s)}</button>`).join('')}</div>`).join('');
 }
 function log(p,s){
+  if(isFut(sel))return toast(t('futureLocked'));
   const k=S.key(sel),l=d.logs[k]=d.logs[k]||{};
   if(l[p]===s)delete l[p];else l[p]=s;
   if(!Object.keys(l).length)delete d.logs[k];
@@ -129,6 +142,30 @@ function themeModal(){
 function exportModal(){
   const m=modal(`<h2>${t('export')}</h2><p class="muted">${t('exportHelp')}</p><div class="group"><button class="row" data-ex="json">${icon('download')}<span class="grow">JSON</span></button><button class="row" data-ex="csv">${icon('download')}<span class="grow">CSV</span></button></div><button class="pill sec" data-close>${t('close')}</button>`);
   m.el.addEventListener('click',e=>{const b=e.target.closest('[data-ex]');if(b){S.exportAll(d,b.dataset.ex);m.close()}});
+}
+const todayD=()=>{const t=new Date();t.setHours(0,0,0,0);return t},isFut=dt=>dt>todayD();
+// A day that has ended with unlogged prayers is recorded as Missed (runs once per finished day)
+function autoMiss(){
+  const today=todayD(),yk=S.key(addD(today,-1));let ch=false;
+  if(!set.since){const ks=Object.keys(d.logs).sort();set.since=ks[0]&&ks[0]<S.key(today)?ks[0]:S.key(today)}
+  for(let dt=set.missedUpTo?addD(S.fromKey(set.missedUpTo),1):S.fromKey(set.since);S.key(dt)<=yk;dt=addD(dt,1)){
+    const l=d.logs[S.key(dt)]||(d.logs[S.key(dt)]={});P.forEach(p=>{if(!l[p]){l[p]='missed';ch=true}});
+  }
+  if(set.missedUpTo!==yk||ch){set.missedUpTo=yk;save()}
+  return ch;
+}
+function midnight(){const n=new Date(),t=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1,0,0,5);setTimeout(()=>{autoMiss();render();midnight()},t-n)}
+function closeWelcome(){const w=$('#welcome');if(w)w.remove();set.onboarded=true;save()}
+function welcome(force){
+  if(set.onboarded&&!force)return;if($('#welcome'))return;
+  const pages=T[LG()].ob;let i=0;const el=document.createElement('div');el.id='welcome';document.body.append(el);
+  const draw=()=>{const[ic,ti,de]=pages[i],last=i===pages.length-1;
+    el.innerHTML=`<button class="skip" data-w="skip"${last?' hidden':''}>${t('skip')}</button><div class="wpage"><div class="wicon">${ic==='app'?'<span class="app-icon"></span>':icon(ic)}</div><h1>${ti}</h1><p>${de}</p></div><div class="wdots">${pages.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div><button class="pill wbtn" data-w="next">${t(last?'start':'next')}</button>`};
+  const go=n=>{if(n<0)return;if(n>=pages.length)return closeWelcome();i=n;draw()};
+  el.addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;if(b.dataset.w==='skip')closeWelcome();else go(i+1)});
+  let x0=null;el.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+  el.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)<50)return;const rtl=document.documentElement.dir==='rtl';go(i+((dx<0)!==rtl?1:-1))},{passive:true});
+  draw();
 }
 function pickModal(cur,withMonth,cb){
   let y=cur.getFullYear();const cm=cur.getMonth(),cy=y,yr=n=>S.fmt(new Date(n,5,1),{year:'numeric'},0,L());
@@ -182,7 +219,7 @@ function clearModal(){
 $('#file').addEventListener('change',async e=>{
   const f=e.target.files[0];e.target.value='';if(!f)return;
   const inc=S.parse(await f.text(),f.name);if(!inc)return toast(t('invalid'));
-  const r=S.diff(d,inc),done=u=>{S.apply(d,inc,r,u);render();toast(t('imported'))};
+  const r=S.diff(d,inc),done=u=>{S.apply(d,inc,r,u);const mk=Object.keys(inc).sort()[0];if(mk&&(!set.since||mk<set.since)){set.since=mk;save()}render();toast(t('imported'))};
   if(!r.conf.length)return done(false);
   const m=modal(`<h2>${t('conflictTitle')}</h2><p class="muted">${t('conflictBody').replace('{n}',num(r.conf.length))}</p><div class="stack"><button class="pill" data-x="1">${t('useImported')}</button><button class="pill sec" data-x="0">${t('keepMine')}</button><button class="pill sec" data-close>${t('cancel')}</button></div>`);
   m.el.addEventListener('click',ev=>{const b=ev.target.closest('[data-x]');if(b){m.close();done(b.dataset.x==='1')}});
@@ -214,7 +251,7 @@ document.addEventListener('click',e=>{
   if(q('#btn-today')){sel=new Date();sel.setHours(0,0,0,0);return renderHome()}
   if(q('#btn-opts'))return optsMenu(q('#btn-opts'));
   if(q('#btn-exp')){exp=!exp;$('#cal').classList.toggle('exp',exp);$('#btn-exp').classList.toggle('exp',exp);return}
-  if(b=q('[data-act]')){({appearance:themeModal,rule:ruleMenu,export:exportModal,share:shareApp,rate:rateModal,update:checkUpdate,import:()=>$('#file').click(),dev:devModal,hijri:hijriModal,rtime:timeModal,report:reportModal,clear:clearModal})[b.dataset.act]()}
+  if(b=q('[data-act]')){({appearance:themeModal,rule:ruleMenu,export:exportModal,share:shareApp,rate:rateModal,update:checkUpdate,import:()=>$('#file').click(),dev:devModal,hijri:hijriModal,rtime:timeModal,report:reportModal,welcome:()=>welcome(true),ntest:()=>{if(AB&&AB.testNotify)AB.testNotify()},clear:clearModal})[b.dataset.act]()}
 });
 
 const FILES=['index.html','style.css','storage.js','app.js'];let loaded=null;
@@ -241,8 +278,8 @@ function rateModal(){
   m.el.addEventListener('click',e=>{const b=e.target.closest('[data-star]');if(!b)return;set.rating=+b.dataset.star;save();$('#stars',m.el).innerHTML=draw(set.rating);$('#rmsg',m.el).textContent=t('rateThanks')});
 }
 function optsMenu(btn){
-  const has=!!d.logs[S.key(sel)];
-  const m=modal(`<button class="mrow" data-m="all">${icon('checks')}<span>${t('markAll')}</span></button><div class="mdiv"></div><button class="mrow bad" data-m="clr"${has?'':' disabled'}>${icon('eraser')}<span>${t('clearDay')}</span></button>`,'pop');
+  const has=!!d.logs[S.key(sel)],fut=isFut(sel);
+  const m=modal(`<button class="mrow" data-m="all"${fut?' disabled':''}>${icon('checks')}<span>${t('markAll')}</span></button><div class="mdiv"></div><button class="mrow bad" data-m="clr"${has&&!fut?'':' disabled'}>${icon('eraser')}<span>${t('clearDay')}</span></button>`,'pop');
   const dg=$('.dialog',m.el),r=btn.getBoundingClientRect();dg.style.top=(r.bottom+8)+'px';
   if(document.documentElement.dir==='rtl')dg.style.left=Math.max(8,r.left)+'px';else dg.style.right=Math.max(8,innerWidth-r.right)+'px';
   m.el.addEventListener('click',e=>{
@@ -252,9 +289,10 @@ function optsMenu(btn){
   });
 }
 (()=>{const m=getComputedStyle(document.documentElement).getPropertyValue('--img-icon').match(/url\(["']?(.*?)["']?\)/);if(m){const l=document.createElement('link');l.rel='icon';l.href=m[1];document.head.append(l)}})();
-window.handleBack=()=>{const s=$$('.scrim');if(s.length){s[s.length-1].click();return true}if(view!=='home'){show('home');return true}return false};
+window.notifDenied=()=>{set.reminder=false;save();if(view==='settings')renderSettings();toast(t('notifOff'));if(AB&&AB.openNotifSettings)AB.openNotifSettings()};
+window.handleBack=()=>{if($('#welcome')){closeWelcome();return true}const s=$$('.scrim');if(s.length){s[s.length-1].click();return true}if(view!=='home'){show('home');return true}return false};
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 if(AB&&!LINKS.update){const r=$('[data-act="update"]');if(r)r.remove()}
 window.addEventListener('languagechange',()=>{if(set.lang==='auto'){applyLang();render()}});
-icons();applyLang();applyTheme();applyAccent();show('home');arm();
+icons();applyLang();applyTheme();applyAccent();autoMiss();show('home');arm();midnight();welcome();if($('#r-ntest'))$('#r-ntest').hidden=!AB;document.addEventListener('visibilitychange',()=>{if(!document.hidden&&autoMiss())render()});
 })();
