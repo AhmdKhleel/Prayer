@@ -1,0 +1,85 @@
+package com.ahmadkhalel.prayertracker
+
+import android.annotation.SuppressLint
+import android.content.Intent
+import android.graphics.Color
+import android.net.Uri
+import android.os.Bundle
+import android.webkit.ValueCallback
+import android.webkit.WebChromeClient
+import android.webkit.WebResourceRequest
+import android.webkit.WebView
+import android.webkit.WebViewClient
+import androidx.activity.OnBackPressedCallback
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.webkit.WebViewAssetLoader
+
+class MainActivity : AppCompatActivity() {
+    lateinit var web: WebView
+    private var chooser: ValueCallback<Array<Uri>>? = null
+    private val pick = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { r ->
+        chooser?.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(r.resultCode, r.data))
+        chooser = null
+    }
+
+    @SuppressLint("SetJavaScriptEnabled")
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+        window.decorView.setBackgroundColor(Color.parseColor("#0A0A0A"))
+        web = WebView(this).apply { setBackgroundColor(Color.TRANSPARENT) }
+        setContentView(web)
+        // keep the page clear of the status bar / navigation bar
+        ViewCompat.setOnApplyWindowInsetsListener(web) { v, insets ->
+            val s = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
+            v.setPadding(s.left, s.top, s.right, s.bottom)
+            insets
+        }
+
+        // Serve the bundled files from a fixed https origin so localStorage is stable
+        val loader = WebViewAssetLoader.Builder()
+            .addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(this))
+            .build()
+        web.settings.apply {
+            javaScriptEnabled = true
+            domStorageEnabled = true
+            allowFileAccess = false
+        }
+        web.webViewClient = object : WebViewClient() {
+            override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest) =
+                loader.shouldInterceptRequest(request.url)
+
+            // social links etc. open in the browser / matching app
+            override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
+                if (request.url.host == "appassets.androidplatform.net") return false
+                startActivity(Intent(Intent.ACTION_VIEW, request.url))
+                return true
+            }
+        }
+        // file picker for "Import data"
+        web.webChromeClient = object : WebChromeClient() {
+            override fun onShowFileChooser(
+                view: WebView, callback: ValueCallback<Array<Uri>>, params: FileChooserParams
+            ): Boolean {
+                chooser?.onReceiveValue(null)
+                chooser = callback
+                return try { pick.launch(params.createIntent()); true } catch (e: Exception) { chooser = null; false }
+            }
+        }
+        web.addJavascriptInterface(AndroidBridge(this), "AndroidBridge")
+        web.loadUrl("https://appassets.androidplatform.net/assets/index.html")
+
+        // Back button: close a dialog, then go Home, then leave the app
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                web.evaluateJavascript("window.handleBack?window.handleBack():false") {
+                    if (it != "true") { isEnabled = false; onBackPressedDispatcher.onBackPressed() }
+                }
+            }
+        })
+    }
+}
