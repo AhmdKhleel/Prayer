@@ -3,34 +3,44 @@ const S=Store,P=S.PRAYERS,$=(s,r=document)=>r.querySelector(s),$$=(s,r=document)
 const T={
 ar:{app:'متتبع الصلاة',home:'الرئيسية',stats:'الإحصائيات',settings:'الإعدادات',today:'اليوم',expand:'توسيع التقويم',prev:'السابق',next:'التالي',back:'رجوع',
  fajr:'الفجر',dhuhr:'الظهر',asr:'العصر',maghrib:'المغرب',isha:'العشاء',done:'أداء',makeup:'قضاء',missed:'تفويت',
- monthly:'شهري',annual:'سنوي',unlogged:'غير مسجلة',options:'خيارات',markAll:'تحديد الكل كأداء',clearDay:'مسح هذا اليوم',share:'مشاركة التطبيق',rate:'تقييم التطبيق',update:'التحقق من التحديثات',rateHelp:'اضغط على نجمة لتقييم التطبيق',rateThanks:'شكرًا لتقييمك! تم حفظه على جهازك',shareText:'تتبّع صلواتك اليومية مع متتبع الصلاة',copied:'تم نسخ الرابط',checking:'جارٍ التحقق…',upToDate:'أنت تستخدم أحدث إصدار',updAvail:'يتوفر إصدار جديد',updNow:'تحديث الآن',updErr:'تعذر التحقق من التحديثات',accent:'لون التطبيق',exportHelp:'اختر نوع الملف',role:'مصمم هويات بصرية ومواقع',ruleA:'الأداء فقط',ruleB:'الأداء + القضاء',prayers:'الصلوات',
+ monthly:'شهري',annual:'سنوي',unlogged:'غير مسجلة',auto:'تلقائي',hijri:'التاريخ الهجري',hijriShow:'إظهار التاريخ الهجري',hijriAdj:'تقديم أو تأخير (بالأيام)',hijriMonths:'بداية الشهر الهجري',hijriMonthsHelp:'حدّد تاريخ بداية الشهر الهجري بالميلادي. النهاية اختيارية، وإن تركتها فارغة يستمر الشهر 30 يومًا.',hijriStart:'تاريخ البداية',hijriEnd:'تاريخ النهاية (اختياري)',add:'إضافة',on:'مفعّل',off:'متوقف',report:'إبلاغ عن مشكلة أو اقتراح ميزة',reportHint:'اكتب مشكلتك أو فكرتك هنا…',sendMail:'إرسال عبر الإيميل',sendWa:'إرسال عبر واتساب',reportEmpty:'اكتب رسالتك أولاً',reportIntro:'مرحبًا، لدي ملاحظة على تطبيق متتبع الصلاة:',reminderTime:'وقت التذكير',pickMonth:'اختر الشهر',pickYear:'اختر السنة',save:'حفظ',devCta:'تحتاج موقعًا شخصيًا أو تطبيقًا؟ تواصل مع المطور',options:'خيارات',markAll:'تحديد الكل كأداء',clearDay:'مسح هذا اليوم',share:'مشاركة التطبيق',rate:'تقييم التطبيق',update:'التحقق من التحديثات',rateHelp:'اضغط على نجمة لتقييم التطبيق',rateThanks:'شكرًا لتقييمك! تم حفظه على جهازك',shareText:'تتبّع صلواتك اليومية مع متتبع الصلاة',copied:'تم نسخ الرابط',checking:'جارٍ التحقق…',upToDate:'أنت تستخدم أحدث إصدار',updAvail:'يتوفر إصدار جديد',updNow:'تحديث الآن',updErr:'تعذر التحقق من التحديثات',accent:'لون التطبيق',exportHelp:'اختر نوع الملف',role:'مصمم هويات بصرية ومواقع',ruleA:'الأداء فقط',ruleB:'الأداء + القضاء',prayers:'الصلوات',
  general:'عام',language:'اللغة',appearance:'المظهر',light:'فاتح',dark:'داكن',system:'النظام',
- tracking:'التتبع',rule:'طريقة حساب الالتزام',reminder:'تذكير نهاية اليوم',reminderHelp:'إشعار الساعة 9 مساءً إذا بقيت صلوات غير مسجلة',
+ tracking:'التتبع',rule:'طريقة حساب الالتزام',reminder:'تذكير نهاية اليوم',reminderHelp:'إشعار في الوقت الذي تختاره إذا بقيت صلوات غير مسجلة',
  data:'البيانات',export:'تصدير البيانات',import:'استيراد البيانات',about:'حول',developer:'المطور',clear:'مسح كل البيانات',
  conflictTitle:'تعارض في البيانات',conflictBody:'يوجد {n} يومًا بحالات مختلفة عن بياناتك الحالية. ماذا تفضّل؟',useImported:'استخدام المستورد',keepMine:'الإبقاء على بياناتي',cancel:'إلغاء',
  clearTitle:'مسح كل البيانات؟',clearBody:'سيتم حذف كل السجلات من هذا الجهاز ولا يمكن التراجع.',del:'حذف',imported:'تم الاستيراد',invalid:'ملف غير صالح',permDenied:'لم يتم السماح بالإشعارات',
  reminderMsg:'لا تنسَ تسجيل صلواتك اليوم',devName:'أحمد خليل',bio:'مصمم هويات بصرية ومواقع شخصية. أحوّل الأفكار إلى حضور بصري واضح ومتناسق، وأبني هويات ومواقع تساعد المشاريع على الظهور باحترافية.',version:'الإصدار',close:'إغلاق',noData:'لا توجد بيانات'},
 en:{app:'Prayer Tracker',home:'Home',stats:'Statistics',settings:'Settings',today:'Today',expand:'Expand calendar',prev:'Previous',next:'Next',back:'Back',
  fajr:'Fajr',dhuhr:'Dhuhr',asr:'Asr',maghrib:'Maghrib',isha:'Isha',done:'Performance',makeup:'Makeup',missed:'Missed',
- monthly:'Monthly',annual:'Annual',unlogged:'Unlogged',options:'Options',markAll:'Mark all as performed',clearDay:'Clear this day',share:'Share app',rate:'Rate app',update:'Check for updates',rateHelp:'Tap a star to rate the app',rateThanks:'Thanks for rating! Saved on your device',shareText:'Track your daily prayers with Prayer Tracker',copied:'Link copied',checking:'Checking…',upToDate:'You’re on the latest version',updAvail:'A new version is available',updNow:'Update now',updErr:'Couldn’t check for updates',accent:'App color',exportHelp:'Choose a file type',role:'Visual Identity & Web Designer',ruleA:'Performance only',ruleB:'Performance + Makeup',prayers:'Prayers',
+ monthly:'Monthly',annual:'Annual',unlogged:'Unlogged',auto:'Auto',hijri:'Hijri date',hijriShow:'Show Hijri date',hijriAdj:'Shift (days)',hijriMonths:'Hijri month start',hijriMonthsHelp:'Set the Gregorian date a Hijri month starts on. The end is optional; if empty the month lasts 30 days.',hijriStart:'Start date',hijriEnd:'End date (optional)',add:'Add',on:'On',off:'Off',report:'Report a problem or suggest a feature',reportHint:'Write your problem or idea here…',sendMail:'Send by email',sendWa:'Send via WhatsApp',reportEmpty:'Write your message first',reportIntro:'Hello, I have feedback about Prayer Tracker:',reminderTime:'Reminder time',pickMonth:'Choose month',pickYear:'Choose year',save:'Save',devCta:'Need a personal website or an app? Get in touch with the developer.',options:'Options',markAll:'Mark all as performed',clearDay:'Clear this day',share:'Share app',rate:'Rate app',update:'Check for updates',rateHelp:'Tap a star to rate the app',rateThanks:'Thanks for rating! Saved on your device',shareText:'Track your daily prayers with Prayer Tracker',copied:'Link copied',checking:'Checking…',upToDate:'You’re on the latest version',updAvail:'A new version is available',updNow:'Update now',updErr:'Couldn’t check for updates',accent:'App color',exportHelp:'Choose a file type',role:'Visual Identity & Web Designer',ruleA:'Performance only',ruleB:'Performance + Makeup',prayers:'Prayers',
  general:'General',language:'Language',appearance:'Appearance',light:'Light',dark:'Dark',system:'System',
- tracking:'Tracking',rule:'Compliance calculation',reminder:'End-of-day reminder',reminderHelp:'A 9 PM notification if prayers are still unlogged',
+ tracking:'Tracking',rule:'Compliance calculation',reminder:'End-of-day reminder',reminderHelp:'A notification at your chosen time if prayers are still unlogged',
  data:'Data',export:'Export data',import:'Import data',about:'About',developer:'Developer',clear:'Clear all data',
  conflictTitle:'Data conflict',conflictBody:'{n} days have different statuses than your current data. What would you like to do?',useImported:'Use imported',keepMine:'Keep my data',cancel:'Cancel',
  clearTitle:'Clear all data?',clearBody:'All logs will be deleted from this device. This can’t be undone.',del:'Delete',imported:'Import complete',invalid:'Invalid file',permDenied:'Notifications are not allowed',
  reminderMsg:'Don’t forget to log today’s prayers',devName:'Ahmad Khalel',bio:'Visual identity and personal website designer. I turn ideas into a clear, consistent visual presence, with identities and sites that help projects look professional.',version:'Version',close:'Close',noData:'No data'}
 };
-const AB=window.AndroidBridge||null,LINKS={share:'',rate:'',update:''},VERSION='1.1.0',d=S.load(),set=d.settings,save=()=>{S.save(d);syncDay()};
+const AB=window.AndroidBridge||null,LINKS={share:'',rate:'',update:''},MAIL='Ahmd_Khleel@proton.me',WA='963964682330',VERSION='1.2.0',d=S.load(),set=d.settings,save=()=>{S.save(d);syncDay()};
 let sel=new Date(),exp=false,mode='month',anchor=new Date(),view='home';sel.setHours(0,0,0,0);
-const t=k=>T[set.lang][k]||k,L=()=>set.lang==='ar'?'ar-EG':'en',num=n=>n.toLocaleString(L());
-const arm=()=>AB&&AB.setReminder?AB.setReminder(!!set.reminder,t('app'),t('reminderMsg'),21,0):S.remind(set.reminder,t('reminderMsg'),t('app'));
+const LG=()=>set.lang==='auto'?((navigator.language||'en').toLowerCase().startsWith('ar')?'ar':'en'):set.lang,t=k=>T[LG()][k]||k,L=()=>LG()==='ar'?'ar-EG':'en',num=n=>n.toLocaleString(L());
+const addD=(dt,n)=>new Date(dt.getFullYear(),dt.getMonth(),dt.getDate()+n),hij=()=>set.hijri||(set.hijri={show:true,adj:0,ov:[]});
+// Hijri date for a day: manual month starts win, then the day shift is applied to the Intl calendar
+function H(dt){
+  const h=hij(),k=S.key(dt),nf=new Intl.NumberFormat(L(),{useGrouping:false});
+  const ov=(h.ov||[]).filter(o=>o.start<=k&&k<=(o.end||S.key(addD(S.fromKey(o.start),29)))).sort((a,b)=>a.start<b.start?1:-1)[0];
+  if(ov){const n=nf.format(Math.round((S.fromKey(k)-S.fromKey(ov.start))/864e5)+1),my=S.fmt(addD(S.fromKey(ov.start),15),{month:'long',year:'numeric'},1,L());return{day:n,my,full:n+' '+my}}
+  const x=addD(dt,h.adj||0);
+  return{day:S.fmt(x,{day:'numeric'},1,L()),my:S.fmt(x,{month:'long',year:'numeric'},1,L()),full:S.fmt(x,{day:'numeric',month:'long',year:'numeric'},1,L())};
+}
+const mbarHTML=(a,b,w)=>{const nv=w==='cal'?'nav':'sn';return `<button class="cib" data-${nv}="-1" aria-label="${t('prev')}">${icon('back','mirror')}</button><button class="mrect" data-pick="${w}"><b>${a}</b>${b?`<span class="tag">${b}</span>`:''}</button><button class="cib" data-${nv}="1" aria-label="${t('next')}">${icon('chevron','mirror')}</button>`};
+const arm=()=>{const[h,m]=(set.rtime||'21:00').split(':').map(Number);AB&&AB.setReminder?AB.setReminder(!!set.reminder,t('app'),t('reminderMsg'),h,m):S.remind(set.reminder,t('reminderMsg'),t('app'),h,m)};
 function syncDay(){if(AB&&AB.setDay){const k=S.key(new Date()),l=d.logs[k]||{};AB.setDay(k,P.every(p=>l[p]))}}
 
 function icons(root=document){$$('[data-ic]',root).forEach(e=>{const[n,...c]=e.dataset.ic.split(' ');e.outerHTML=`<svg class="ic ${c.join(' ')}"><use href="#i-${n}"/></svg>`})}
 const icon=(n,c='')=>`<svg class="ic ${c}"><use href="#i-${n}"/></svg>`;
 function applyLang(){
-  const h=document.documentElement;h.lang=set.lang;h.dir=set.lang==='ar'?'rtl':'ltr';
-  document.title=set.lang==='ar'?'متتبع الصلاة | Prayer Tracker':'Prayer Tracker | متتبع الصلاة';
+  const h=document.documentElement;h.lang=LG();h.dir=LG()==='ar'?'rtl':'ltr';
+  document.title=LG()==='ar'?'متتبع الصلاة | Prayer Tracker':'Prayer Tracker | متتبع الصلاة';
   $$('[data-i18n]').forEach(e=>e.textContent=t(e.dataset.i18n));
   $$('[data-i18n-aria]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.i18nAria)));
 }
@@ -59,8 +69,9 @@ function render(){({home:renderHome,stats:renderStats,settings:renderSettings})[
 function renderHome(){renderCal();renderList()}
 function renderCal(){
   const y=sel.getFullYear(),m=sel.getMonth(),f=new Date(y,m,1),n=new Date(y,m+1,0).getDate(),w=Math.ceil((f.getDay()+n)/7),s0=new Date(y,m,1-f.getDay());
-  const my={month:'long',year:'numeric'};
-  let h=`<div class="chead"><button class="cib" data-nav="-1" aria-label="${t('prev')}">${icon('back','mirror')}</button><div class="ctitle"><b>${S.fmt(sel,my,0,L())}</b><span class="tag">${S.fmt(sel,my,1,L())}</span></div><button class="cib" data-nav="1" aria-label="${t('next')}">${icon('chevron','mirror')}</button></div>`;
+  const my={month:'long',year:'numeric'},hv=hij().show;
+  $('#mbar').innerHTML=mbarHTML(S.fmt(sel,my,0,L()),hv?H(sel).my:'','cal');
+  let h='';
   h+=`<div class="dow">${[...Array(7)].map((_,i)=>`<span>${S.fmt(new Date(2023,0,1+i),{weekday:'short'},0,L())}</span>`).join('')}</div>`;
   const tk=S.key(new Date()),sk=S.key(sel);
   for(let r=0;r<w;r++){
@@ -68,7 +79,7 @@ function renderCal(){
     for(let c=0;c<7;c++){
       const dt=new Date(s0.getFullYear(),s0.getMonth(),s0.getDate()+r*7+c),k=S.key(dt),l=d.logs[k]||{};
       if(k===sk)cur=true;
-      cells+=`<button class="day${dt.getMonth()!==m?' o':''}${k===sk?' sel':''}${k===tk?' td':''}" data-k="${k}"><b>${S.fmt(dt,{day:'numeric'},0,L())}</b><i>${S.fmt(dt,{day:'numeric'},1,L())}</i><span class="dots">${P.map(p=>`<em class="${l[p]||''}"></em>`).join('')}</span></button>`;
+      cells+=`<button class="day${dt.getMonth()!==m?' o':''}${k===sk?' sel':''}${k===tk?' td':''}" data-k="${k}"><b>${S.fmt(dt,{day:'numeric'},0,L())}</b>${hv?`<i>${H(dt).day}</i>`:''}<span class="dots">${P.map(p=>`<em class="${l[p]||''}"></em>`).join('')}</span></button>`;
     }
     h+=`<div class="wk${cur?' cur':''}"><div>${cells}</div></div>`;
   }
@@ -77,7 +88,7 @@ function renderCal(){
 function renderList(){
   const l=d.logs[S.key(sel)]||{};
   $('#dlabel').textContent=S.fmt(sel,{weekday:'long',day:'numeric',month:'long'},0,L());
-  $('#hlabel').textContent=S.fmt(sel,{day:'numeric',month:'long',year:'numeric'},1,L());
+  const hl=$('#hlabel');hl.hidden=!hij().show;hl.textContent=H(sel).full;
   $('#plist').innerHTML=P.map(p=>`<div class="row pr"><span class="pname">${t(p)}</span>${['done','makeup','missed'].map(s=>`<button class="pp${l[p]===s?' on':''}" data-p="${p}" data-s="${s}" aria-pressed="${l[p]===s}">${t(s)}</button>`).join('')}</div>`).join('');
 }
 function log(p,s){
@@ -92,7 +103,7 @@ function log(p,s){
 function renderStats(){
   const y=anchor.getFullYear(),m=anchor.getMonth(),mo=mode==='month';
   const from=mo?new Date(y,m,1):new Date(y,0,1),to=mo?new Date(y,m+1,0):new Date(y,11,31);
-  $('#slabel').textContent=mo?S.fmt(anchor,{month:'long',year:'numeric'},0,L()):S.fmt(anchor,{year:'numeric'},0,L());
+  $('#smbar').innerHTML=mbarHTML(mo?S.fmt(anchor,{month:'long',year:'numeric'},0,L()):S.fmt(anchor,{year:'numeric'},0,L()),'','st');
   $$('[data-mode]').forEach(b=>b.classList.toggle('on',b.dataset.mode===mode));
   const r=S.stats(d,from,to,set.rule),n=r.tot.done+r.tot.makeup+r.tot.missed+r.tot.unlogged,C=2*Math.PI*52;
   let off=0,arcs='';
@@ -103,7 +114,7 @@ function renderStats(){
 }
 function renderSettings(){
   $$('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===set.lang));
-  $('#v-theme').textContent=t(set.theme);$('#v-rule').textContent=t(set.rule==='perf'?'ruleA':'ruleB');$('#t-rem').checked=set.reminder;$('#ver').textContent=t('version')+' '+VERSION;
+  $('#v-theme').textContent=t(set.theme);$('#v-rule').textContent=t(set.rule==='perf'?'ruleA':'ruleB');$('#t-rem').checked=set.reminder;$('#ver').textContent=t('version')+' '+VERSION;$('#v-hijri').textContent=t(hij().show?'on':'off');$('#v-rtime').textContent=set.rtime||'21:00';
 }
 
 function ruleMenu(){
@@ -119,9 +130,50 @@ function exportModal(){
   const m=modal(`<h2>${t('export')}</h2><p class="muted">${t('exportHelp')}</p><div class="group"><button class="row" data-ex="json">${icon('download')}<span class="grow">JSON</span></button><button class="row" data-ex="csv">${icon('download')}<span class="grow">CSV</span></button></div><button class="pill sec" data-close>${t('close')}</button>`);
   m.el.addEventListener('click',e=>{const b=e.target.closest('[data-ex]');if(b){S.exportAll(d,b.dataset.ex);m.close()}});
 }
+function pickModal(cur,withMonth,cb){
+  let y=cur.getFullYear();const cm=cur.getMonth(),cy=y,yr=n=>S.fmt(new Date(n,5,1),{year:'numeric'},0,L());
+  const draw=()=>{
+    const head=`<div class="yp"><button class="cib" data-py="-1">${icon('back','mirror')}</button><b>${withMonth?yr(y):yr(y-5)+' – '+yr(y+6)}</b><button class="cib" data-py="1">${icon('chevron','mirror')}</button></div>`;
+    const grid=withMonth?[...Array(12)].map((_,i)=>`<button data-pm="${i}" class="${y===cy&&i===cm?'on':''}">${S.fmt(new Date(2023,i,1),{month:'long'},0,L())}</button>`).join(''):[...Array(12)].map((_,i)=>`<button data-pv="${y-5+i}" class="${y-5+i===cy?'on':''}">${yr(y-5+i)}</button>`).join('');
+    return `<h2>${t(withMonth?'pickMonth':'pickYear')}</h2>${head}<div class="mgrid">${grid}</div><button class="pill sec" data-close>${t('close')}</button>`;
+  };
+  const m=modal(draw()),dg=$('.dialog',m.el);
+  m.el.addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.py){y+=+b.dataset.py*(withMonth?1:12);dg.innerHTML=draw()}
+    else if(b.dataset.pm!==undefined){m.close();cb(y,+b.dataset.pm)}
+    else if(b.dataset.pv){m.close();cb(+b.dataset.pv,0)}
+  });
+}
+function hijriModal(){
+  const h=hij();
+  const draw=()=>`<h2>${t('hijri')}</h2><label class="row"><span class="grow">${t('hijriShow')}</span><input type="checkbox" class="tg" id="hs"${h.show?' checked':''}></label><div class="row"><span class="grow">${t('hijriAdj')}</span><div class="step"><button class="cib" data-adj="-1">−</button><b>${num(h.adj||0)}</b><button class="cib" data-adj="1">+</button></div></div><p class="muted">${t('hijriMonths')}</p><p class="muted">${t('hijriMonthsHelp')}</p>${(h.ov||[]).length?`<div class="group">${h.ov.map((o,i)=>`<div class="row"><span class="grow">${o.start}${o.end?' → '+o.end:''}</span><button class="cib" data-delov="${i}" aria-label="${t('del')}">${icon('trash')}</button></div>`).join('')}</div>`:''}<label class="muted">${t('hijriStart')}</label><input type="date" id="os"><label class="muted">${t('hijriEnd')}</label><input type="date" id="oe"><button class="pill sec" data-addov>${t('add')}</button><button class="pill" data-close>${t('close')}</button>`;
+  const m=modal(draw()),dg=$('.dialog',m.el),redo=()=>{save();dg.innerHTML=draw();render()};
+  m.el.addEventListener('change',e=>{if(e.target.id==='hs'){h.show=e.target.checked;save();render()}});
+  m.el.addEventListener('click',e=>{
+    let b;
+    if(b=e.target.closest('[data-adj]')){h.adj=Math.max(-2,Math.min(2,(h.adj||0)+ +b.dataset.adj));redo()}
+    else if(b=e.target.closest('[data-delov]')){h.ov.splice(+b.dataset.delov,1);redo()}
+    else if(e.target.closest('[data-addov]')){const s0=$('#os',m.el).value,e0=$('#oe',m.el).value;if(!s0)return toast(t('hijriStart'));h.ov=(h.ov||[]).filter(o=>o.start!==s0).concat({start:s0,end:e0&&e0>=s0?e0:''}).sort((a,b)=>a.start<b.start?-1:1);redo()}
+  });
+}
+function timeModal(){
+  const m=modal(`<h2>${t('reminderTime')}</h2><input type="time" id="tm" value="${set.rtime||'21:00'}"><button class="pill" data-x>${t('save')}</button><button class="pill sec" data-close>${t('close')}</button>`);
+  m.el.addEventListener('click',e=>{if(e.target.closest('[data-x]')){const v=$('#tm',m.el).value;if(v){set.rtime=v;save();arm();m.close();render()}}});
+}
+function reportModal(){
+  const m=modal(`<h2>${t('report')}</h2><textarea id="rp" placeholder="${t('reportHint')}"></textarea><div class="stack"><button class="pill mail" data-send="mail">${icon('mail')}<span>${t('sendMail')}</span></button><button class="pill sec mail" data-send="wa"><span>${t('sendWa')}</span></button><button class="pill sec" data-close>${t('close')}</button></div>`);
+  m.el.addEventListener('click',e=>{
+    const b=e.target.closest('[data-send]');if(!b)return;
+    const v=$('#rp',m.el).value.trim();if(!v)return toast(t('reportEmpty'));
+    const body=`${t('reportIntro')}\n\n${v}\n\n— ${t('app')} ${VERSION}`,mail=b.dataset.send==='mail';
+    const url=mail?`mailto:${MAIL}?subject=${encodeURIComponent(t('app')+' — '+t('report'))}&body=${encodeURIComponent(body)}`:`https://wa.me/${WA}?text=${encodeURIComponent(body)}`;
+    if(AB&&AB.openUrl)AB.openUrl(url);else if(mail)location.href=url;else window.open(url,'_blank');
+  });
+}
 function devModal(){
-  const soc=[['logo-ig','https://Instagram.com/TheAhmdKhalel','Instagram'],['logo-yt','https://YouTube.com/@TheAhmdKhalel','YouTube'],['logo-tg','https://t.me/AhmadKhalel','Telegram'],['logo-x','https://x.com/TheAhmdKhalel','X']];
-  modal(`<div class="photo" role="img" aria-label="${t('devName')}"></div><div class="center"><h2>${t('devName')}</h2><span class="tag">${t('role')}</span></div><p class="muted c">${t('bio')}</p><div class="soc">${soc.map(([i,u,n])=>`<a class="cib" href="${u}" target="_blank" rel="noopener" aria-label="${n}">${icon(i)}</a>`).join('')}</div><a class="pill wide" href="https://AhmadKhalel.com" target="_blank" rel="noopener">AhmadKhalel.com</a><p class="muted c">${t('version')} ${VERSION}</p><button class="pill sec" data-close>${t('close')}</button>`);
+  const U='Ahmd_Khleel',soc=[['logo-ig','https://instagram.com/'+U,'Instagram'],['logo-yt','https://youtube.com/@'+U,'YouTube'],['logo-tg','https://t.me/'+U,'Telegram'],['logo-x','https://x.com/'+U,'X']];
+  modal(`<div class="photo" role="img" aria-label="${t('devName')}"></div><div class="center"><h2>${t('devName')}</h2><span class="tag">${t('role')}</span></div><p class="muted c">${t('bio')}</p><div class="center"><span class="handle">@${U}</span></div><div class="soc">${soc.map(([i,u,n])=>`<a class="cib" href="${u}" target="_blank" rel="noopener" aria-label="${n}">${icon(i)}</a>`).join('')}</div><a class="pill wide" href="https://AhmadKhalel.com" target="_blank" rel="noopener">AhmadKhalel.com</a><p class="muted c">${t('devCta')}</p><a class="pill sec mail" href="mailto:${MAIL}">${icon('mail')}<span>${MAIL}</span></a><button class="pill sec" data-close>${t('close')}</button>`);
 }
 function clearModal(){
   const m=modal(`<h2>${t('clearTitle')}</h2><p class="muted">${t('clearBody')}</p><div class="stack"><button class="pill bad" data-x>${t('del')}</button><button class="pill sec" data-close>${t('cancel')}</button></div>`);
@@ -148,6 +200,10 @@ document.addEventListener('click',e=>{
   const q=s=>e.target.closest(s);let b;
   if(b=q('.pp'))return log(b.dataset.p,b.dataset.s);
   if(b=q('.day')){sel=S.fromKey(b.dataset.k);return renderHome()}
+  if(b=q('[data-pick]')){
+    if(b.dataset.pick==='cal')return pickModal(sel,true,(y,m)=>{sel=new Date(y,m,Math.min(sel.getDate(),new Date(y,m+1,0).getDate()));renderHome()});
+    return pickModal(anchor,mode==='month',(y,m)=>{anchor=new Date(y,mode==='month'?m:0,1);renderStats()});
+  }
   if(b=q('[data-nav]')){const n=+b.dataset.nav;sel=exp?new Date(sel.getFullYear(),sel.getMonth()+n,1):new Date(sel.getFullYear(),sel.getMonth(),sel.getDate()+7*n);return renderHome()}
   if(b=q('[data-sn]')){const n=+b.dataset.sn,y=anchor.getFullYear(),m=anchor.getMonth();anchor=mode==='month'?new Date(y,m+n,1):new Date(y+n,0,1);return renderStats()}
   if(b=q('[data-mode]')){mode=b.dataset.mode;return renderStats()}
@@ -158,7 +214,7 @@ document.addEventListener('click',e=>{
   if(q('#btn-today')){sel=new Date();sel.setHours(0,0,0,0);return renderHome()}
   if(q('#btn-opts'))return optsMenu(q('#btn-opts'));
   if(q('#btn-exp')){exp=!exp;$('#cal').classList.toggle('exp',exp);$('#btn-exp').classList.toggle('exp',exp);return}
-  if(b=q('[data-act]')){({appearance:themeModal,rule:ruleMenu,export:exportModal,share:shareApp,rate:rateModal,update:checkUpdate,import:()=>$('#file').click(),dev:devModal,clear:clearModal})[b.dataset.act]()}
+  if(b=q('[data-act]')){({appearance:themeModal,rule:ruleMenu,export:exportModal,share:shareApp,rate:rateModal,update:checkUpdate,import:()=>$('#file').click(),dev:devModal,hijri:hijriModal,rtime:timeModal,report:reportModal,clear:clearModal})[b.dataset.act]()}
 });
 
 const FILES=['index.html','style.css','storage.js','app.js'];let loaded=null;
@@ -199,5 +255,6 @@ function optsMenu(btn){
 window.handleBack=()=>{const s=$$('.scrim');if(s.length){s[s.length-1].click();return true}if(view!=='home'){show('home');return true}return false};
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 if(AB&&!LINKS.update){const r=$('[data-act="update"]');if(r)r.remove()}
+window.addEventListener('languagechange',()=>{if(set.lang==='auto'){applyLang();render()}});
 icons();applyLang();applyTheme();applyAccent();show('home');arm();
 })();

@@ -5,6 +5,7 @@ import android.content.Intent
 import android.graphics.Color
 import android.net.Uri
 import android.os.Bundle
+import android.widget.FrameLayout
 import android.webkit.ValueCallback
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
@@ -32,12 +33,16 @@ class MainActivity : AppCompatActivity() {
         WindowCompat.setDecorFitsSystemWindows(window, false)
         window.decorView.setBackgroundColor(Color.parseColor("#0A0A0A"))
         web = WebView(this).apply { setBackgroundColor(Color.TRANSPARENT) }
-        setContentView(web)
-        // keep the page clear of the status bar / navigation bar
-        ViewCompat.setOnApplyWindowInsetsListener(web) { v, insets ->
-            val s = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
+        val root = FrameLayout(this)
+        root.addView(web, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
+        setContentView(root)
+        // keep the page clear of the status bar, navigation bar, cutout and keyboard
+        ViewCompat.setOnApplyWindowInsetsListener(root) { v, insets ->
+            val s = insets.getInsets(
+                WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout() or WindowInsetsCompat.Type.ime()
+            )
             v.setPadding(s.left, s.top, s.right, s.bottom)
-            insets
+            WindowInsetsCompat.CONSUMED
         }
 
         // Serve the bundled files from a fixed https origin so localStorage is stable

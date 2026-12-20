@@ -1,6 +1,6 @@
 const Store=(()=>{
 const KEY='prayer-tracker:v1',P=['fajr','dhuhr','asr','maghrib','isha'],ST=['done','makeup','missed'],DATE=/^\d{4}-\d{2}-\d{2}$/;
-const def=()=>({logs:{},settings:{lang:'ar',theme:'dark',rule:'perf',reminder:false,accent:'#C96F4F'}});
+const def=()=>({logs:{},settings:{lang:'auto',theme:'dark',rule:'perf',reminder:false,rtime:'21:00',accent:'#C96F4F',hijri:{show:true,adj:0,ov:[]}}});
 const AB=()=>window.AndroidBridge||null;
 function load(){
   let raw=null;try{raw=localStorage.getItem(KEY)}catch(e){}
@@ -32,15 +32,16 @@ function exportAll(d,type){
   if(type==='json')download(`prayer-tracker-${day}.json`,JSON.stringify({app:'prayer-tracker',version:1,logs:d.logs},null,2),'application/json');
   else{const rows=['date,'+P.join(',')];Object.keys(d.logs).sort().forEach(k=>rows.push([k,...P.map(p=>d.logs[k][p]||'')].join(',')));download(`prayer-tracker-${day}.csv`,rows.join('\n'),'text/csv')}
 }
-function parse(text,name){
-  const logs={};
+function parse(text){
+  const logs={},t=String(text).replace(/^\uFEFF/,'').trim();
   try{
-    if(/\.csv$/i.test(name)){
-      const[h,...rs]=text.trim().split(/\r?\n/),cols=h.split(',').map(s=>s.trim());
-      rs.forEach(r=>{const c=r.split(','),o={};cols.forEach((p,i)=>{const v=(c[i]||'').trim();if(P.includes(p)&&ST.includes(v))o[p]=v});if(DATE.test(c[0].trim())&&Object.keys(o).length)logs[c[0].trim()]=o});
-    }else{
-      const j=JSON.parse(text);
+    if(t[0]==='{'){
+      const j=JSON.parse(t);
       for(const k in j.logs||{}){const o={};P.forEach(p=>{if(ST.includes(j.logs[k][p]))o[p]=j.logs[k][p]});if(DATE.test(k)&&Object.keys(o).length)logs[k]=o}
+    }else{ // CSV: detects , or ; separators and ignores a BOM
+      const first=t.split(/\r?\n/)[0],sep=first.includes(';')&&!first.includes(',')?';':',';
+      const[h,...rs]=t.split(/\r?\n/),cols=h.split(sep).map(s=>s.trim().toLowerCase());
+      rs.forEach(r=>{const c=r.split(sep),o={};cols.forEach((p,i)=>{const v=(c[i]||'').trim().toLowerCase();if(P.includes(p)&&ST.includes(v))o[p]=v});const k=(c[0]||'').trim();if(DATE.test(k)&&Object.keys(o).length)logs[k]=o});
     }
   }catch(e){return null}
   return Object.keys(logs).length?logs:null;
@@ -61,11 +62,11 @@ function apply(d,inc,r,useImported){
 }
 // Daily 9 PM reminder; works while the app is open or running in the background
 let timer;
-function remind(on,body,title){
+function remind(on,body,title,hh=21,mm=0){
   clearTimeout(timer);
   if(!on||!('Notification'in window)||Notification.permission!=='granted')return;
-  const n=new Date(),t=new Date(n);t.setHours(21,0,0,0);if(t<=n)t.setDate(t.getDate()+1);
-  timer=setTimeout(()=>{const l=load().logs[key(new Date())]||{};if(P.some(p=>!l[p]))new Notification(title,{body});remind(on,body,title)},t-n);
+  const n=new Date(),t=new Date(n);t.setHours(hh,mm,0,0);if(t<=n)t.setDate(t.getDate()+1);
+  timer=setTimeout(()=>{const l=load().logs[key(new Date())]||{};if(P.some(p=>!l[p]))new Notification(title,{body});remind(on,body,title,hh,mm)},t-n);
 }
 return{PRAYERS:P,load,save,key,fromKey,fmt,stats,exportAll,parse,diff,apply,remind};
 })();
