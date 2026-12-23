@@ -4,7 +4,8 @@ const Cloud=(()=>{
 const URL='https://muoaftmxukqvpdonfpai.supabase.co',KEY='sb_publishable_6a8R9SdiLhvEplixwO6J8g_E5QCtNX1';
 const SNAP_KEY='prayer-tracker:synced',ACCT_KEY='prayer-tracker:acct',P=Store.PRAYERS;
 const sb=(window.supabase&&window.supabase.createClient)?window.supabase.createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}}):null;
-let email=null,hooks={state(){},getLogs(){return{}},setLogs(){}},timer=null,busy=false,again=false;
+const LINK='prayertracker://auth';
+let email=null,uid=null,profile=null,hooks={state(){},getLogs(){return{}},setLogs(){},recovery(){}},timer=null,busy=false,again=false;
 const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const clone=o=>JSON.parse(JSON.stringify(o||{}));
 // flatten {date:{prayer:status}} into "date|prayer" -> status
@@ -72,9 +73,50 @@ function schedule(ms=2000){
   clearTimeout(timer);timer=setTimeout(run,ms);
 }
 async function signUp(e,p){
-  const{data,error}=await sb.auth.signUp({email:e,password:p});
+  const{data,error}=await sb.auth.signUp({email:e,password:p,options:{emailRedirectTo:LINK}});
   if(error)throw error;
   return{confirm:!data.session};
+}
+async function resetPassword(e){
+  const{error}=await sb.auth.resetPasswordForEmail(e,{redirectTo:LINK});
+  if(error)throw error;
+}
+async function setPassword(p){
+  const{error}=await sb.auth.updateUser({password:p});
+  if(error)throw error;
+}
+async function changeEmail(e){
+  const{error}=await sb.auth.updateUser({email:e},{emailRedirectTo:LINK});
+  if(error)throw error;
+}
+async function loadProfile(){
+  profile={name:'',phone:'',city:''};
+  if(!uid)return;
+  const{data}=await sb.from('profiles').select('display_name,settings').eq('id',uid).maybeSingle();
+  if(data){const st=data.settings||{};profile={name:data.display_name||'',phone:st.phone||'',city:st.city||''}}
+}
+async function saveProfile(p){
+  const{data:cur}=await sb.from('profiles').select('settings').eq('id',uid).maybeSingle();
+  const st={...((cur&&cur.settings)||{}),phone:p.phone,city:p.city};
+  const{error}=await sb.from('profiles').upsert({id:uid,display_name:p.name,settings:st});
+  if(error)throw error;
+  profile={name:p.name,phone:p.phone,city:p.city};
+}
+function profileComplete(){return !!(profile&&profile.name&&profile.phone&&profile.city)}
+// Called by the native side when the app is opened from an email link (confirm / reset)
+async function handleLink(url){
+  const i=String(url).indexOf('#');if(i<0)return;
+  const q=new URLSearchParams(String(url).slice(i+1));
+  const at=q.get('access_token'),rt=q.get('refresh_token');
+  if(!sb||!at||!rt)return;
+  const{error}=await sb.auth.setSession({access_token:at,refresh_token:rt});
+  if(error)return hooks.state('linkerr');
+  if(q.get('type')==='recovery')hooks.recovery();
+}
+async function refresh(){
+  const{data}=await sb.auth.getSession();
+  if(data.session){email=data.session.user.email;uid=data.session.user.id;await loadProfile();hooks.state('in')}
+  return!!email;
 }
 async function signIn(e,p){
   const{error}=await sb.auth.signInWithPassword({email:e,password:p});
@@ -86,16 +128,18 @@ async function signOut(){
 async function start(h){
   hooks=Object.assign(hooks,h);
   if(!sb){hooks.state('out');return}
-  sb.auth.onAuthStateChange((_e,s)=>{
-    email=s&&s.user?s.user.email:null;
+  sb.auth.onAuthStateChange(async(_e,s)=>{
+    email=s&&s.user?s.user.email:null;uid=s&&s.user?s.user.id:null;
+    if(email)await loadProfile();
     hooks.state(email?'in':'out');
     if(email)schedule();
   });
   const{data}=await sb.auth.getSession();
-  email=data.session?data.session.user.email:null;
+  email=data.session?data.session.user.email:null;uid=data.session?data.session.user.id:null;
+  if(email)await loadProfile();
   hooks.state(email?'in':'out');
   if(email)schedule(500);
   window.addEventListener('online',()=>schedule(0));
 }
-return{start,schedule,run,signUp,signIn,signOut,account:()=>email,available:!!sb};
+return{start,schedule,run,signUp,signIn,signOut,resetPassword,setPassword,changeEmail,saveProfile,profileComplete,profile:()=>profile,handleLink,refresh,account:()=>email,available:!!sb};
 })();

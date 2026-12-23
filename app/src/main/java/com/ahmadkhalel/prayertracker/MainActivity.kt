@@ -30,6 +30,20 @@ class MainActivity : AppCompatActivity() {
         chooser = null
     }
 
+    // email links (confirm / reset password) arrive as prayertracker://auth#access_token=...
+    private var pageReady = false
+    private var pendingLink: String? = null
+    private fun takeLink(i: Intent?) {
+        val u = i?.data ?: return
+        if (u.scheme != "prayertracker") return
+        val js = "window.authLink&&window.authLink(${org.json.JSONObject.quote(u.toString())})"
+        if (pageReady) web.evaluateJavascript(js, null) else pendingLink = js
+    }
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        takeLink(intent)
+    }
+
     private val notifPerm = registerForActivityResult(ActivityResultContracts.RequestPermission()) { ok ->
         if (!ok) web.evaluateJavascript("window.notifDenied&&window.notifDenied()", null)
     }
@@ -73,6 +87,11 @@ class MainActivity : AppCompatActivity() {
                 loader.shouldInterceptRequest(request.url)
 
             // social links etc. open in the browser / matching app
+            override fun onPageFinished(view: WebView, url: String?) {
+                pageReady = true
+                pendingLink?.let { view.evaluateJavascript(it, null); pendingLink = null }
+            }
+
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
                 if (request.url.host == "appassets.androidplatform.net") return false
                 startActivity(Intent(Intent.ACTION_VIEW, request.url))
@@ -90,6 +109,7 @@ class MainActivity : AppCompatActivity() {
             }
         }
         web.addJavascriptInterface(AndroidBridge(this), "AndroidBridge")
+        takeLink(intent)
         web.loadUrl("https://appassets.androidplatform.net/assets/index.html")
 
         // Back button: close a dialog, then go Home, then leave the app

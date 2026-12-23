@@ -127,3 +127,12 @@ a.pill{display:flex;align-items:center;justify-content:center}
 #welcome h1{font-size:28px;font-weight:700}#welcome p{color:var(--muted-foreground);font-size:16px;line-height:1.7}
 .wdots{display:flex;gap:8px;margin:12px 0 18px}.wdots i{width:8px;height:8px;border-radius:4px;background:var(--pill);transition:width .2s ease,background .2s ease}.wdots i.on{width:24px;background:var(--accent-brand)}
 .wbtn{width:100%;max-width:380px;min-height:54px}
+
+/* account form (settings) and text inputs in dialogs */
+.acc{padding:12px;display:flex;flex-direction:column;gap:10px}
+.acc input,.dialog input[type=email],.dialog input[type=password],.dialog input[type=tel],.dialog input[type=text]{width:100%;min-height:48px;border-radius:16px;border:1px solid var(--border);background:var(--pill);color:var(--foreground);font:inherit;padding:10px 14px;outline:none}
+.acc input:focus,.dialog input:focus{border-color:var(--foreground)}
+.acc .muted{margin:0}
+.acc .seg{margin-bottom:2px}
+.acc .row{padding:12px 4px}
+.link{align-self:center;color:var(--muted-foreground);font:inherit;text-decoration:underline;padding:4px}
