@@ -107,33 +107,29 @@
   </section>
   <section id="prefs" class="view">
     <header class="topbar big"><button class="cib" data-view="settings" data-i18n-aria="back"><i data-ic="back mirror"></i></button><h1 data-i18n="settings"></h1></header>
+    <p class="label" data-i18n="general"></p>
     <div class="group">
-      <button class="row" data-sec="general"><i data-ic="globe"></i><span class="grow" data-i18n="general"></span><i data-ic="chevron mirror"></i></button>
-      <button class="row" data-sec="tracking"><i data-ic="check"></i><span class="grow" data-i18n="tracking"></span><i data-ic="chevron mirror"></i></button>
-      <button class="row" data-sec="data"><i data-ic="download"></i><span class="grow" data-i18n="data"></span><i data-ic="chevron mirror"></i></button>
-    </div>
-  </section>
-  <div id="stash" hidden>
-    <div id="acct"></div>
-    <div id="sec-general"><div class="group">
       <div class="row"><i data-ic="globe"></i><span class="grow" data-i18n="language"></span>
         <div class="seg sm"><button data-lang="auto" data-i18n="auto"></button><button data-lang="ar">AR</button><button data-lang="en">EN</button></div></div>
       <button class="row" data-act="hijri"><i data-ic="today"></i><span class="grow" data-i18n="hijri"></span><span class="val" id="v-hijri"></span><i data-ic="chevron mirror"></i></button>
       <button class="row" data-act="appearance"><i data-ic="palette"></i><span class="grow" data-i18n="appearance"></span><span class="val" id="v-theme"></span><i data-ic="chevron mirror"></i></button>
     </div>
-    </div>
-    <div id="sec-tracking"><div class="group">
+    <p class="label" data-i18n="tracking"></p>
+    <div class="group">
       <button class="row" data-act="rule"><i data-ic="check"></i><span class="grow" data-i18n="rule"></span><span class="val" id="v-rule"></span><i data-ic="chevron mirror"></i></button>
       <label class="row"><i data-ic="bell"></i><span class="grow"><span data-i18n="reminder"></span><small data-i18n="reminderHelp"></small></span><input type="checkbox" class="tg" id="t-rem"></label>
       <button class="row" data-act="rtime"><i data-ic="clock"></i><span class="grow" data-i18n="reminderTime"></span><span class="val" id="v-rtime"></span><i data-ic="chevron mirror"></i></button>
       <button class="row" id="r-ntest" data-act="ntest" hidden><i data-ic="bell"></i><span class="grow" data-i18n="ntest"></span></button>
     </div>
-    </div>
-    <div id="sec-data"><div class="group">
+    <p class="label" data-i18n="data"></p>
+    <div class="group">
       <button class="row" data-act="export"><i data-ic="download"></i><span class="grow" data-i18n="export"></span></button>
       <button class="row" data-act="import"><i data-ic="upload"></i><span class="grow" data-i18n="import"></span></button>
     </div>
-    <input type="file" id="file" hidden></div>
+    <input type="file" id="file" hidden>
+  </section>
+  <div id="stash" hidden>
+    <div id="acct"></div>
   </div>
 
 </main>

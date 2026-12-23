@@ -136,3 +136,7 @@ a.pill{display:flex;align-items:center;justify-content:center}
 .acc .seg{margin-bottom:2px}
 .acc .row{padding:12px 4px}
 .link{align-self:center;color:var(--muted-foreground);font:inherit;text-decoration:underline;padding:4px}
+.phonerow{display:flex;gap:8px}
+.phonerow select{flex:0 0 auto;min-height:48px;border-radius:16px;border:1px solid var(--border);background:var(--pill);color:var(--foreground);font:inherit;padding:0 10px}
+.phonerow input{flex:1;min-width:0}
+.ordsep{align-self:center;color:var(--muted-foreground);font-size:14px;margin:4px 0}

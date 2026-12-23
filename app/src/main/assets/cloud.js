@@ -90,19 +90,32 @@ async function changeEmail(e){
   if(error)throw error;
 }
 async function loadProfile(){
-  profile={name:'',phone:'',city:''};
+  profile={name:'',phone:'',age:'',mosque:''};
   if(!uid)return;
-  const{data}=await sb.from('profiles').select('display_name,settings').eq('id',uid).maybeSingle();
-  if(data){const st=data.settings||{};profile={name:data.display_name||'',phone:st.phone||'',city:st.city||''}}
+  const{data}=await sb.from('profiles').select('display_name,phone,age,mosque').eq('id',uid).maybeSingle();
+  if(data)profile={name:data.display_name||'',phone:data.phone||'',age:data.age==null?'':String(data.age),mosque:data.mosque||''};
 }
 async function saveProfile(p){
-  const{data:cur}=await sb.from('profiles').select('settings').eq('id',uid).maybeSingle();
-  const st={...((cur&&cur.settings)||{}),phone:p.phone,city:p.city};
-  const{error}=await sb.from('profiles').upsert({id:uid,display_name:p.name,settings:st});
+  const row={id:uid,display_name:p.name,phone:p.phone,age:Number(p.age),mosque:p.mosque||null};
+  const{error}=await sb.from('profiles').upsert(row);
   if(error)throw error;
-  profile={name:p.name,phone:p.phone,city:p.city};
+  profile={name:p.name,phone:p.phone,age:String(p.age),mosque:p.mosque||''};
 }
-function profileComplete(){return !!(profile&&profile.name&&profile.phone&&profile.city)}
+function profileComplete(){return !!(profile&&profile.name&&profile.phone&&profile.age)}
+// Removes this account's prayer rows from the cloud (local data is handled by the app)
+async function clearCloud(){
+  const{error}=await sb.from('prayer_logs').delete().eq('user_id',uid);
+  if(error)throw error;
+  ls.set(SNAP_KEY,{});
+}
+// Forget this device's sync state so the next sync restores everything from the cloud
+function resetLocal(){try{localStorage.removeItem(SNAP_KEY);localStorage.removeItem(ACCT_KEY)}catch(e){}}
+// Deletes the account itself (server-side function; cascades to profile and prayer rows)
+async function deleteAccount(){
+  const{error}=await sb.rpc('delete_my_account');
+  if(error)throw error;
+  await sb.auth.signOut();
+}
 // Called by the native side when the app is opened from an email link (confirm / reset)
 async function handleLink(url){
   const i=String(url).indexOf('#');if(i<0)return;
@@ -141,5 +154,5 @@ async function start(h){
   if(email)schedule(500);
   window.addEventListener('online',()=>schedule(0));
 }
-return{start,schedule,run,signUp,signIn,signOut,resetPassword,setPassword,changeEmail,saveProfile,profileComplete,profile:()=>profile,handleLink,refresh,account:()=>email,available:!!sb};
+return{start,schedule,run,signUp,signIn,signOut,resetPassword,setPassword,changeEmail,saveProfile,profileComplete,profile:()=>profile,clearCloud,resetLocal,deleteAccount,handleLink,refresh,account:()=>email,available:!!sb};
 })();
