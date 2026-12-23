@@ -15,7 +15,7 @@ ar:{app:'متتبع الصلاة',home:'الرئيسية',stats:'الإحصائ�
  data:'البيانات',export:'تصدير البيانات',import:'استيراد البيانات',about:'حول',developer:'المطور',clear:'مسح كل البيانات',
  conflictTitle:'تعارض في البيانات',conflictBody:'يوجد {n} يومًا بحالات مختلفة عن بياناتك الحالية. ماذا تفضّل؟',useImported:'استخدام المستورد',keepMine:'الإبقاء على بياناتي',cancel:'إلغاء',
  clearTitle:'مسح كل البيانات؟',clearBody:'سيتم حذف كل السجلات من هذا الجهاز ولا يمكن التراجع.',del:'حذف',imported:'تم الاستيراد',invalid:'ملف غير صالح',permDenied:'لم يتم السماح بالإشعارات',
- reminderMsg:'لا تنسَ تسجيل صلواتك اليوم',devName:'أحمد خليل',bio:'مصمم هويات بصرية ومواقع شخصية. أحوّل الأفكار إلى حضور بصري واضح ومتناسق، وأبني هويات ومواقع تساعد المشاريع على الظهور باحترافية.',version:'الإصدار',close:'إغلاق',noData:'لا توجد بيانات'},
+ reminderMsg:'لا تنسَ تسجيل صلواتك اليوم',devName:'أحمد خليل',bio:'مصمم هويات بصرية ومواقع شخصية. أحوّل الأفكار إلى حضور بصري واضح ومتناسق، وأبني هويات ومواقع تساعد المشاريع على الظهور باحترافية.',version:'الإصدار',close:'إغلاق',noData:'لا توجد بيانات',account:'الحساب',accountRow:'تسجيل الدخول والمزامنة',accOn:'مسجّل',accOff:'وضع الضيف',accErr:'خطأ في المزامنة',accountHelp:'سجّل الدخول لمزامنة صلواتك بين أجهزتك. بياناتك تبقى على جهازك في كل الأحوال.',email:'البريد الإلكتروني',password:'كلمة المرور (6 أحرف على الأقل)',signIn:'تسجيل الدخول',signUp:'إنشاء حساب',signOut:'تسجيل الخروج',syncNow:'مزامنة الآن',syncing:'جارٍ المزامنة…',authNeed:'أدخل بريداً صحيحاً وكلمة مرور 6 أحرف على الأقل',authErr:'تعذّر تنفيذ الطلب، تحقّق من البيانات والإنترنت',checkEmail:'أكّد بريدك الإلكتروني ثم سجّل الدخول',signedIn:'تم تسجيل الدخول',signedOut:'تم تسجيل الخروج، وبياناتك باقية على الجهاز'},
 en:{app:'Prayer Tracker',home:'Home',stats:'Statistics',settings:'Settings',today:'Today',expand:'Expand calendar',prev:'Previous',next:'Next',back:'Back',
  fajr:'Fajr',dhuhr:'Dhuhr',asr:'Asr',maghrib:'Maghrib',isha:'Isha',done:'Performance',makeup:'Makeup',missed:'Missed',
  monthly:'Monthly',annual:'Annual',unlogged:'Unlogged',auto:'Auto',skip:'Skip',start:'Get started',showWelcome:'Show welcome screen',futureLocked:'Future days can’t be logged',notifOff:'Notifications are off. Turn them on for this app in Settings',ntest:'Test notification',
@@ -30,9 +30,9 @@ en:{app:'Prayer Tracker',home:'Home',stats:'Statistics',settings:'Settings',toda
  data:'Data',export:'Export data',import:'Import data',about:'About',developer:'Developer',clear:'Clear all data',
  conflictTitle:'Data conflict',conflictBody:'{n} days have different statuses than your current data. What would you like to do?',useImported:'Use imported',keepMine:'Keep my data',cancel:'Cancel',
  clearTitle:'Clear all data?',clearBody:'All logs will be deleted from this device. This can’t be undone.',del:'Delete',imported:'Import complete',invalid:'Invalid file',permDenied:'Notifications are not allowed',
- reminderMsg:'Don’t forget to log today’s prayers',devName:'Ahmad Khaleel',bio:'Visual identity and personal website designer. I turn ideas into a clear, consistent visual presence, with identities and sites that help projects look professional.',version:'Version',close:'Close',noData:'No data'}
+ reminderMsg:'Don’t forget to log today’s prayers',devName:'Ahmad Khaleel',bio:'Visual identity and personal website designer. I turn ideas into a clear, consistent visual presence, with identities and sites that help projects look professional.',version:'Version',close:'Close',noData:'No data',account:'Account',accountRow:'Sign in and sync',accOn:'Signed in',accOff:'Guest mode',accErr:'Sync error',accountHelp:'Sign in to sync your prayers across your devices. Your data always stays on your device too.',email:'Email',password:'Password (at least 6 characters)',signIn:'Sign in',signUp:'Create account',signOut:'Sign out',syncNow:'Sync now',syncing:'Syncing…',authNeed:'Enter a valid email and a password of at least 6 characters',authErr:'Couldn’t complete that. Check your details and connection',checkEmail:'Confirm your email, then sign in',signedIn:'Signed in',signedOut:'Signed out. Your data is still on this device'}
 };
-const AB=window.AndroidBridge||null,LINKS={share:'',rate:'',update:''},MAIL='Ahmd_Khleel@proton.me',WA='963964682330',VERSION='2.0.0',d=S.load(),set=d.settings,save=()=>{S.save(d);syncDay()};
+const AB=window.AndroidBridge||null,LINKS={share:'',rate:'',update:''},MAIL='Ahmd_Khleel@proton.me',WA='963964682330',VERSION='2.0.0',d=S.load(),set=d.settings,save=()=>{S.save(d);syncDay();Cloud.schedule()};
 let sel=new Date(),exp=false,mode='month',anchor=new Date(),view='home';sel.setHours(0,0,0,0);
 const LG=()=>set.lang==='auto'?((navigator.language||'en').toLowerCase().startsWith('ar')?'ar':'en'):set.lang,t=k=>T[LG()][k]||k,L=()=>LG()==='ar'?'ar-EG':'en',num=n=>n.toLocaleString(L());
 const addD=(dt,n)=>new Date(dt.getFullYear(),dt.getMonth(),dt.getDate()+n),hij=()=>set.hijri||(set.hijri={show:true,adj:0,ov:[]});
@@ -127,7 +127,7 @@ function renderStats(){
 }
 function renderSettings(){
   $$('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===set.lang));
-  $('#v-theme').textContent=t(set.theme);$('#v-rule').textContent=t(set.rule==='perf'?'ruleA':'ruleB');$('#t-rem').checked=set.reminder;$('#ver').textContent=t('version')+' '+VERSION;$('#v-hijri').textContent=t(hij().show?'on':'off');$('#v-rtime').textContent=set.rtime||'21:00';
+  $('#v-theme').textContent=t(set.theme);$('#v-rule').textContent=t(set.rule==='perf'?'ruleA':'ruleB');$('#t-rem').checked=set.reminder;$('#ver').textContent=t('version')+' '+VERSION;$('#v-hijri').textContent=t(hij().show?'on':'off');$('#v-acc').textContent=cst==='error'?t('accErr'):t(Cloud.account()?'accOn':'accOff');$('#v-rtime').textContent=set.rtime||'21:00';
 }
 
 function ruleMenu(){
@@ -212,6 +212,25 @@ function devModal(){
   const U='Ahmd_Khleel',soc=[['logo-ig','https://instagram.com/'+U,'Instagram'],['logo-yt','https://youtube.com/@'+U,'YouTube'],['logo-tg','https://t.me/'+U,'Telegram'],['logo-x','https://x.com/'+U,'X']];
   modal(`<div class="photo" role="img" aria-label="${t('devName')}"></div><div class="center"><h2>${t('devName')}</h2><span class="tag">${t('role')}</span></div><p class="muted c">${t('bio')}</p><div class="center"><span class="handle">@${U}</span></div><div class="soc">${soc.map(([i,u,n])=>`<a class="cib" href="${u}" target="_blank" rel="noopener" aria-label="${n}">${icon(i)}</a>`).join('')}</div><a class="pill wide" href="https://AhmadKhalel.com" target="_blank" rel="noopener">AhmadKhalel.com</a><p class="muted c">${t('devCta')}</p><a class="pill sec mail" href="mailto:${MAIL}">${icon('mail')}<span>${MAIL}</span></a><button class="pill sec" data-close>${t('close')}</button>`);
 }
+let cst='out';
+function accountModal(){
+  const em=Cloud.account();
+  const body=em
+    ?`<h2>${t('account')}</h2><p class="muted c">${em}</p><div class="stack"><button class="pill" data-x="sync">${t('syncNow')}</button><button class="pill bad" data-x="out">${t('signOut')}</button><button class="pill sec" data-close>${t('close')}</button></div>`
+    :`<h2>${t('account')}</h2><p class="muted c">${t('accountHelp')}</p><input type="email" id="ae" placeholder="${t('email')}" autocomplete="email"><input type="password" id="ap" placeholder="${t('password')}" autocomplete="current-password"><div class="stack"><button class="pill" data-x="in">${t('signIn')}</button><button class="pill sec" data-x="up">${t('signUp')}</button><button class="pill sec" data-close>${t('close')}</button></div>`;
+  const m=modal(body);
+  m.el.addEventListener('click',async e=>{
+    const b=e.target.closest('[data-x]');if(!b)return;const x=b.dataset.x;
+    if(x==='sync'){Cloud.run();return toast(t('syncing'))}
+    if(x==='out'){try{await Cloud.signOut()}catch(err){}m.close();return toast(t('signedOut'))}
+    const ev=$('#ae',m.el).value.trim(),pw=$('#ap',m.el).value;
+    if(!ev||pw.length<6)return toast(t('authNeed'));
+    try{
+      if(x==='up'){const r=await Cloud.signUp(ev,pw);m.close();return toast(r.confirm?t('checkEmail'):t('signedIn'))}
+      await Cloud.signIn(ev,pw);m.close();toast(t('signedIn'));
+    }catch(err){toast(t('authErr'))}
+  });
+}
 function clearModal(){
   const m=modal(`<h2>${t('clearTitle')}</h2><p class="muted">${t('clearBody')}</p><div class="stack"><button class="pill bad" data-x>${t('del')}</button><button class="pill sec" data-close>${t('cancel')}</button></div>`);
   m.el.addEventListener('click',e=>{if(e.target.closest('[data-x]')){d.logs={};save();m.close();render()}});
@@ -251,7 +270,7 @@ document.addEventListener('click',e=>{
   if(q('#btn-today')){sel=new Date();sel.setHours(0,0,0,0);return renderHome()}
   if(q('#btn-opts'))return optsMenu(q('#btn-opts'));
   if(q('#btn-exp')){exp=!exp;$('#cal').classList.toggle('exp',exp);$('#btn-exp').classList.toggle('exp',exp);return}
-  if(b=q('[data-act]')){({appearance:themeModal,rule:ruleMenu,export:exportModal,share:shareApp,rate:rateModal,update:checkUpdate,import:()=>$('#file').click(),dev:devModal,hijri:hijriModal,rtime:timeModal,report:reportModal,welcome:()=>welcome(true),ntest:()=>{if(AB&&AB.testNotify)AB.testNotify()},clear:clearModal})[b.dataset.act]()}
+  if(b=q('[data-act]')){({appearance:themeModal,rule:ruleMenu,export:exportModal,share:shareApp,rate:rateModal,update:checkUpdate,import:()=>$('#file').click(),dev:devModal,hijri:hijriModal,rtime:timeModal,report:reportModal,welcome:()=>welcome(true),ntest:()=>{if(AB&&AB.testNotify)AB.testNotify()},clear:clearModal,account:accountModal})[b.dataset.act]()}
 });
 
 const FILES=['index.html','style.css','storage.js','app.js'];let loaded=null;
@@ -294,5 +313,6 @@ window.handleBack=()=>{if($('#welcome')){closeWelcome();return true}const s=$$('
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 if(AB&&!LINKS.update){const r=$('[data-act="update"]');if(r)r.remove()}
 window.addEventListener('languagechange',()=>{if(set.lang==='auto'){applyLang();render()}});
-icons();applyLang();applyTheme();applyAccent();autoMiss();show('home');arm();midnight();welcome();if($('#r-ntest'))$('#r-ntest').hidden=!AB;document.addEventListener('visibilitychange',()=>{if(!document.hidden&&autoMiss())render()});
+Cloud.start({getLogs:()=>d.logs,setLogs:l=>{d.logs=l;S.save(d);syncDay();render()},state:(s)=>{cst=s;if(view==='settings')renderSettings()}});
+icons();applyLang();applyTheme();applyAccent();autoMiss();show('home');arm();midnight();welcome();if($('#r-ntest'))$('#r-ntest').hidden=!AB;document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(autoMiss())render();Cloud.schedule(0)}});
 })();

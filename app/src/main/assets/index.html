@@ -95,6 +95,10 @@
       <button class="row" data-act="rtime"><i data-ic="clock"></i><span class="grow" data-i18n="reminderTime"></span><span class="val" id="v-rtime"></span><i data-ic="chevron mirror"></i></button>
       <button class="row" id="r-ntest" data-act="ntest" hidden><i data-ic="bell"></i><span class="grow" data-i18n="ntest"></span></button>
     </div>
+    <p class="label" data-i18n="account"></p>
+    <div class="group">
+      <button class="row" data-act="account"><i data-ic="user"></i><span class="grow" data-i18n="accountRow"></span><span class="val" id="v-acc"></span><i data-ic="chevron mirror"></i></button>
+    </div>
     <p class="label" data-i18n="data"></p>
     <div class="group">
       <button class="row" data-act="export"><i data-ic="download"></i><span class="grow" data-i18n="export"></span></button>
@@ -123,6 +127,8 @@
 <div id="overlay"></div>
 <div id="toast" role="status"></div>
 <script src="storage.js"></script>
+<script src="vendor/supabase.umd.js"></script>
+<script src="cloud.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
