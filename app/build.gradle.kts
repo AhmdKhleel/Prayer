@@ -13,7 +13,7 @@ android {
         minSdk = 29
         targetSdk = 37
         versionCode = System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 1   // grows on every GitHub build
-        versionName = "2.0.0"
+        versionName = "3.0.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

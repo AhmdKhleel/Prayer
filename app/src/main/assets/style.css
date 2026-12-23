@@ -1,4 +1,4 @@
-:root{color-scheme:dark;--background:#0A0A0A;--surface:#222222;--surface-elevated:#383838;--foreground:#FFFFFF;--muted-foreground:#9A9A9A;--accent-brand:#C96F4F;--toggle-on:#4A86E8;--destructive:#F28B82;--status-done:#3FAE6A;--status-makeup:#4A86E8;--status-missed:#E5484D;--status-unlogged:#4A4A4A;--on-accent:#FFFFFF;--border:rgba(255,255,255,.12);--edge:transparent;--shadow:0 12px 40px rgba(0,0,0,.5);--backdrop:#000000;--scrim:rgba(0,0,0,.55);--pill:rgba(255,255,255,.1);--pv-l-bg:#FAF9F5;--pv-l-fg:#FFFFFF;--pv-d-bg:#0A0A0A;--pv-d-fg:#222222}
+:root{color-scheme:dark;--background:#0A0A0A;--surface:#222222;--surface-elevated:#383838;--foreground:#FFFFFF;--muted-foreground:#9A9A9A;--accent-brand:#3FAE8C;--toggle-on:#4A86E8;--destructive:#F28B82;--status-done:#3FAE6A;--status-makeup:#4A86E8;--status-missed:#E5484D;--status-unlogged:#4A4A4A;--on-accent:#FFFFFF;--border:rgba(255,255,255,.12);--edge:transparent;--shadow:0 12px 40px rgba(0,0,0,.5);--backdrop:#000000;--scrim:rgba(0,0,0,.55);--pill:rgba(255,255,255,.1);--pv-l-bg:#FAF9F5;--pv-l-fg:#FFFFFF;--pv-d-bg:#0A0A0A;--pv-d-fg:#222222}
 [data-theme="light"]{color-scheme:light;--background:#FAF9F5;--surface:#FFFFFF;--surface-elevated:#FFFFFF;--foreground:#1A1A1A;--muted-foreground:#6B6B6B;--border:rgba(0,0,0,.1);--edge:rgba(0,0,0,.08);--shadow:0 12px 40px rgba(0,0,0,.12);--backdrop:#E9E7E0;--status-unlogged:#D6D3CB;--scrim:rgba(0,0,0,.3);--pill:rgba(0,0,0,.06)}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html{font-family:"itf Qomra Arabic","IBM Plex Sans Arabic","DM Sans",sans-serif;background:var(--backdrop);color:var(--foreground)}
@@ -140,3 +140,12 @@ a.pill{display:flex;align-items:center;justify-content:center}
 .phonerow select{flex:0 0 auto;min-height:48px;border-radius:16px;border:1px solid var(--border);background:var(--pill);color:var(--foreground);font:inherit;padding:0 10px}
 .phonerow input{flex:1;min-width:0}
 .ordsep{align-self:center;color:var(--muted-foreground);font-size:14px;margin:4px 0}
+
+/* account window: same surfaces and spacing as the rest of the app */
+.dialog .seg{width:100%}
+.dialog .pill.sec{background:var(--pill)}
+.acc .seg button{min-height:44px}
+.acc .ordsep{margin:2px 0}
+#profile-slot .acc{padding:0}
+#profile-slot .acc .row{min-height:52px}
+.wacts{display:flex;flex-direction:column;gap:10px;width:100%;max-width:340px;margin:0 auto}

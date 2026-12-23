@@ -1,6 +1,6 @@
 const Store=(()=>{
 const KEY='prayer-tracker:v1',P=['fajr','dhuhr','asr','maghrib','isha'],ST=['done','makeup','missed'],DATE=/^\d{4}-\d{2}-\d{2}$/;
-const def=()=>({logs:{},settings:{lang:'auto',theme:'dark',rule:'perf',reminder:false,rtime:'21:00',onboarded:false,since:'',missedUpTo:'',accent:'#C96F4F',hijri:{show:true,adj:0,ov:[]}}});
+const def=()=>({logs:{},settings:{lang:'auto',theme:'dark',rule:'perf',reminder:false,rtime:'21:00',onboarded:false,since:'',missedUpTo:'',accent:'#3FAE8C',hijri:{show:true,adj:0,ov:[]}}});
 const AB=()=>window.AndroidBridge||null;
 function load(){
   let raw=null;try{raw=localStorage.getItem(KEY)}catch(e){}
