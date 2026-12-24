@@ -73,12 +73,38 @@ function schedule(ms=2000){
   clearTimeout(timer);timer=setTimeout(run,ms);
 }
 async function signUp(e,p){
-  const{data,error}=await sb.auth.signUp({email:e,password:p,options:{emailRedirectTo:LINK}});
+  const{data,error}=await sb.auth.signUp({email:e,password:p});
   if(error)throw error;
   return{confirm:!data.session};
 }
+// Email code (OTP) flows: the 6-digit code comes from the Confirm signup / Reset password templates
+async function verifySignup(e,code){
+  const{error}=await sb.auth.verifyOtp({email:e,token:code,type:'signup'});
+  if(error)throw error;
+  await refresh();
+}
+async function resendSignup(e){
+  const{error}=await sb.auth.resend({type:'signup',email:e});
+  if(error)throw error;
+}
+async function sendResetCode(e){
+  const{error}=await sb.auth.resetPasswordForEmail(e);
+  if(error)throw error;
+}
+async function verifyRecovery(e,code){
+  const{error}=await sb.auth.verifyOtp({email:e,token:code,type:'recovery'});
+  if(error)throw error;
+  await refresh();
+}
+// Google: Google blocks sign-in inside web views, so we get the URL and let the caller open it in the browser
+async function googleUrl(){
+  const redirectTo=location.protocol==='https:'&&location.hostname==='appassets.androidplatform.net'?LINK:location.origin+location.pathname;
+  const{data,error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo,skipBrowserRedirect:true}});
+  if(error)throw error;
+  return data.url;
+}
 async function resetPassword(e){
-  const{error}=await sb.auth.resetPasswordForEmail(e,{redirectTo:LINK});
+  const{error}=await sb.auth.resetPasswordForEmail(e);
   if(error)throw error;
 }
 async function setPassword(p){
@@ -154,5 +180,5 @@ async function start(h){
   if(email)schedule(500);
   window.addEventListener('online',()=>schedule(0));
 }
-return{start,schedule,run,signUp,signIn,signOut,resetPassword,setPassword,changeEmail,saveProfile,profileComplete,profile:()=>profile,clearCloud,resetLocal,deleteAccount,handleLink,refresh,account:()=>email,available:!!sb};
+return{start,schedule,run,signUp,signIn,verifySignup,resendSignup,sendResetCode,verifyRecovery,googleUrl,signOut,resetPassword,setPassword,changeEmail,saveProfile,profileComplete,profile:()=>profile,clearCloud,resetLocal,deleteAccount,handleLink,refresh,account:()=>email,available:!!sb};
 })();
