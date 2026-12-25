@@ -119,6 +119,12 @@ async function uploadAvatar(file){
   if(error)throw error;
   return avatarUrl();
 }
+// true when the account can sign in with a password (Google-only accounts cannot until one is added)
+async function hasPassword(){
+  const{data}=await sb.auth.getUser();
+  const ids=(data&&data.user&&data.user.identities)||[];
+  return ids.some(i=>i.provider==='email');
+}
 async function resetPassword(e){
   const{error}=await sb.auth.resetPasswordForEmail(e);
   if(error)throw error;
@@ -196,5 +202,5 @@ async function start(h){
   if(email)schedule(500);
   window.addEventListener('online',()=>schedule(0));
 }
-return{start,schedule,run,signUp,signIn,verifySignup,verifyEmailChange,avatarUrl,uploadAvatar,resendSignup,sendResetCode,verifyRecovery,googleUrl,signOut,resetPassword,setPassword,changeEmail,saveProfile,profileComplete,profile:()=>profile,clearCloud,resetLocal,deleteAccount,handleLink,refresh,account:()=>email,available:!!sb};
+return{start,schedule,run,signUp,signIn,verifySignup,verifyEmailChange,hasPassword,avatarUrl,uploadAvatar,resendSignup,sendResetCode,verifyRecovery,googleUrl,signOut,resetPassword,setPassword,changeEmail,saveProfile,profileComplete,profile:()=>profile,clearCloud,resetLocal,deleteAccount,handleLink,refresh,account:()=>email,available:!!sb};
 })();
