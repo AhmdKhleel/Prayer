@@ -166,3 +166,18 @@ button:disabled{opacity:.7;cursor:default}
 #profile-slot .group{margin-bottom:14px}
 #profile-slot .group:last-child{margin-bottom:0}
 .acc input.code{text-align:center;letter-spacing:.45em;font-size:22px;font-weight:600}
+
+/* sign-in card, fields, avatar and code step */
+.authcard{gap:12px}
+.auth-seg{background:var(--pill);padding:4px;border-radius:9999px}
+.field{display:flex;flex-direction:column;gap:6px}
+.fl{font-size:14px;color:var(--muted-foreground);padding-inline:6px}
+.small{font-size:13px}
+.shead{display:flex;justify-content:flex-start;margin-bottom:4px}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:10px}
+.gicon{width:20px;height:20px;flex:0 0 20px}
+.avrow{padding:12px 4px}
+.avatar{width:48px;height:48px;border-radius:50%;background:var(--pill);display:inline-flex;align-items:center;justify-content:center;overflow:hidden;flex:0 0 48px;font-size:20px;font-weight:600;margin-inline-end:12px}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.avbig{width:120px;height:120px;border-radius:50%;background:var(--pill);margin:8px auto 16px;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:40px;font-weight:600}
+.avbig img{width:100%;height:100%;object-fit:cover}

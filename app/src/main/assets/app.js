@@ -15,7 +15,7 @@ ar:{app:'متتبع الصلاة',home:'الرئيسية',stats:'الإحصائ�
  data:'البيانات',export:'تصدير البيانات',import:'استيراد البيانات',about:'حول',developer:'المطور',clear:'مسح كل البيانات',
  conflictTitle:'تعارض في البيانات',conflictBody:'يوجد {n} يومًا بحالات مختلفة عن بياناتك الحالية. ماذا تفضّل؟',useImported:'استخدام المستورد',keepMine:'الإبقاء على بياناتي',cancel:'إلغاء',
  clearTitle:'مسح كل البيانات؟',clearBody:'سيتم حذف كل السجلات من هذا الجهاز ولا يمكن التراجع.',del:'حذف',imported:'تم الاستيراد',invalid:'ملف غير صالح',permDenied:'لم يتم السماح بالإشعارات',
- reminderMsg:'لا تنسَ تسجيل صلواتك اليوم',devName:'أحمد خليل',bio:'مصمم هويات بصرية ومواقع شخصية. أحوّل الأفكار إلى حضور بصري واضح ومتناسق، وأبني هويات ومواقع تساعد المشاريع على الظهور باحترافية.',version:'الإصدار',close:'إغلاق',noData:'لا توجد بيانات',account:'الحساب',accountRow:'تسجيل الدخول والمزامنة',accOn:'مسجّل',accOff:'وضع الضيف',accErr:'خطأ في المزامنة',accountHelp:'سجّل الدخول لمزامنة صلواتك بين أجهزتك. بياناتك تبقى على جهازك في كل الأحوال.',email:'البريد الإلكتروني',password:'كلمة المرور',signIn:'تسجيل الدخول',signUp:'إنشاء حساب',signOut:'تسجيل الخروج',syncNow:'مزامنة الآن',syncing:'جارٍ المزامنة…',authNeed:'أدخل بريداً صحيحاً وكلمة المرور',authErr:'تعذّر تنفيذ الطلب، تحقّق من البيانات والإنترنت',checkEmail:'أكّد بريدك الإلكتروني ثم سجّل الدخول',otpBody:'أرسلنا رمز تأكيد من 6 أرقام إلى بريدك الإلكتروني. أدخله هنا لتفعيل حسابك.',codePh:'الرمز (6 أرقام)',verify:'تأكيد',resendCode:'إعادة إرسال الرمز',back:'رجوع',forgotTitle:'استعادة كلمة المرور',forgotBody:'أدخل بريدك الإلكتروني وسنرسل إليك رمزاً لتعيين كلمة مرور جديدة.',sendCode:'إرسال الرمز',codeSentTo:'أرسلنا الرمز إلى',savePass:'حفظ كلمة المرور',codeInvalid:'أدخل الرمز المكوّن من 6 أرقام',codeSent:'تم إرسال الرمز إلى بريدك',confirmFirst:'بريدك غير مؤكد بعد. أدخل الرمز المرسل إليك',signOutBody:'ستبقى بياناتك على الجهاز، ويمكنك الدخول مجدداً في أي وقت.',clearConfirmTitle:'تأكيد المسح',clearLocalConfirm:'سيتم حذف بيانات هذا الجهاز. لا يمكن التراجع.',clearAllConfirm:'سيتم حذف بياناتك من هذا الجهاز ومن السحابة نهائياً. لا يمكن التراجع.',clearOk:'مسح',newBadge:'جديد: إنشاء حساب',featureAccBody:'أنشئ حساباً أو سجّل دخولك لتبقى بياناتك محفوظة، وتتم مزامنتها بين أجهزتك.',age:'العمر',mosqueOpt:'المسجد (اختياري)',or:'أو',google:'المتابعة عبر Google',qrSignup:'التسجيل عبر QR',soon:'غير متاح حالياً',phoneInvalid:'رقم الهاتف غير صحيح',ageInvalid:'أدخل عمراً صحيحاً بين 5 و120',clearChoose:'اختر طريقة المسح',clearSignedNote:'أنت مسجّل: المسح من الجهاز وحده ستُستعاد بياناته من السحابة عند المزامنة التالية.',clearLocal:'مسح من الجهاز فقط',clearAll:'مسح من الجهاز والسحابة',cleared:'تم مسح البيانات',deleteAccount:'حذف الحساب',deleteAccountBody:'سيُحذف حسابك وكل بياناتك في السحابة نهائياً، ولا يمكن التراجع.',accountDeleted:'تم حذف الحساب',accSignUp:'إنشاء حساب',accSignIn:'تسجيل الدخول',login:'تسجيل',create:'إنشاء',passHint:'8 أحرف على الأقل',forgot:'نسيت كلمة المرور؟',confirmSent:'تم إرسال رسالة تأكيد إلى بريدك الإلكتروني عبر Supabase Auth. اضغط على Confirm email address في الرسالة، ثم ارجع إلى التطبيق للإكمال.',iConfirmed:'تأكدت، متابعة',resetSent:'أرسلنا رابط إعادة تعيين كلمة المرور إلى بريدك. افتحه ثم ارجع إلى التطبيق.',enterEmail:'أدخل بريدك الإلكتروني أولاً',invalidEmail:'البريد الإلكتروني غير صحيح',profileNeed:'المعلومات الشخصية مطلوبة، فنحتاجها إن أردت الانضمام إلى مسجد لاحقاً.',fullName:'الاسم الكامل',phone:'رقم الهاتف',city:'المدينة',cancel:'إلغاء',editProfile:'تعديل المعلومات الشخصية',changeEmail:'تغيير البريد الإلكتروني',changePass:'تغيير كلمة المرور',newEmail:'البريد الجديد',newPass:'كلمة المرور الجديدة (8 أحرف على الأقل)',newPassOk:'تم تغيير كلمة المرور',emailSent:'أرسلنا رسالة تأكيد إلى البريد الجديد',profSaved:'تم حفظ المعلومات',recoverTitle:'كلمة مرور جديدة',required:'جميع الحقول مطلوبة',passShort:'كلمة المرور 8 أحرف على الأقل',notConfirmed:'لم يتم تأكيد بريدك بعد. افتح الرسالة المرسلة إليك ثم حاول مجدداً',badLogin:'البريد أو كلمة المرور غير صحيحة',exists:'هذا البريد مسجّل بالفعل، سجّل الدخول بدلاً من إنشاء حساب',signedIn:'تم تسجيل الدخول',signedOut:'تم تسجيل الخروج، وبياناتك باقية على الجهاز'},
+ reminderMsg:'لا تنسَ تسجيل صلواتك اليوم',devName:'أحمد خليل',bio:'مصمم هويات بصرية ومواقع شخصية. أحوّل الأفكار إلى حضور بصري واضح ومتناسق، وأبني هويات ومواقع تساعد المشاريع على الظهور باحترافية.',version:'الإصدار',close:'إغلاق',noData:'لا توجد بيانات',account:'الحساب',accountRow:'تسجيل الدخول والمزامنة',accOn:'مسجّل',accOff:'وضع الضيف',accErr:'خطأ في المزامنة',accountHelp:'سجّل الدخول لمزامنة صلواتك بين أجهزتك. بياناتك تبقى على جهازك في كل الأحوال.',email:'البريد الإلكتروني',password:'كلمة المرور',signIn:'تسجيل الدخول',signUp:'إنشاء حساب',signOut:'تسجيل الخروج',syncNow:'مزامنة الآن',syncing:'جارٍ المزامنة…',authNeed:'أدخل بريداً صحيحاً وكلمة المرور',authErr:'تعذّر تنفيذ الطلب، تحقّق من البيانات والإنترنت',checkEmail:'أكّد بريدك الإلكتروني ثم سجّل الدخول',passPh:'8 أحرف أو رموز على الأقل',newPassPh:'كلمة المرور الجديدة (8 أحرف أو رموز على الأقل)',qrSoon:'التسجيل عبر QR (يُفعَّل لاحقاً)',myAccount:'حسابي',gateBody:'أرسلنا رمزاً من 6 أرقام إلى بريدك. أدخله للمتابعة.',changeEmailBody:'أدخل البريد الجديد، وسنرسل رمز التأكيد إليه.',emailChanged:'تم تغيير البريد الإلكتروني',emailExists:'هذا البريد مسجّل بالفعل. أرسلنا رمزاً لاستعادة كلمة المرور',avatarTitle:'صورة الملف الشخصي',pickPhoto:'اختيار صورة',photoSaved:'تم حفظ الصورة',photoTooBig:'حجم الصورة يتجاوز 2 ميجابايت',otpBody:'أرسلنا رمز تأكيد من 6 أرقام إلى بريدك الإلكتروني. أدخله هنا لتفعيل حسابك.',codePh:'الرمز (6 أرقام)',verify:'تأكيد',resendCode:'إعادة إرسال الرمز',back:'رجوع',forgotTitle:'استعادة كلمة المرور',forgotBody:'أدخل بريدك الإلكتروني وسنرسل إليك رمزاً لتعيين كلمة مرور جديدة.',sendCode:'إرسال الرمز',codeSentTo:'أرسلنا الرمز إلى',savePass:'حفظ كلمة المرور',codeInvalid:'أدخل الرمز المكوّن من 6 أرقام',codeSent:'تم إرسال الرمز إلى بريدك',confirmFirst:'بريدك غير مؤكد بعد. أدخل الرمز المرسل إليك',signOutBody:'ستبقى بياناتك على الجهاز، ويمكنك الدخول مجدداً في أي وقت.',clearConfirmTitle:'تأكيد المسح',clearLocalConfirm:'سيتم حذف بيانات هذا الجهاز. لا يمكن التراجع.',clearAllConfirm:'سيتم حذف بياناتك من هذا الجهاز ومن السحابة نهائياً. لا يمكن التراجع.',clearOk:'مسح',newBadge:'جديد: إنشاء حساب',featureAccBody:'أنشئ حساباً أو سجّل دخولك لتبقى بياناتك محفوظة، وتتم مزامنتها بين أجهزتك.',age:'العمر',mosqueOpt:'المسجد (اختياري)',or:'أو',google:'المتابعة عبر Google',qrSignup:'التسجيل عبر QR',soon:'غير متاح حالياً',phoneInvalid:'رقم الهاتف غير صحيح',ageInvalid:'أدخل عمراً صحيحاً بين 5 و120',clearChoose:'اختر طريقة المسح',clearSignedNote:'أنت مسجّل: المسح من الجهاز وحده ستُستعاد بياناته من السحابة عند المزامنة التالية.',clearLocal:'مسح من الجهاز فقط',clearAll:'مسح من الجهاز والسحابة',cleared:'تم مسح البيانات',deleteAccount:'حذف الحساب',deleteAccountBody:'سيُحذف حسابك وكل بياناتك في السحابة نهائياً، ولا يمكن التراجع.',accountDeleted:'تم حذف الحساب',accSignUp:'إنشاء حساب',accSignIn:'تسجيل الدخول',login:'تسجيل',create:'إنشاء',passHint:'8 أحرف على الأقل',forgot:'نسيت كلمة المرور؟',confirmSent:'تم إرسال رسالة تأكيد إلى بريدك الإلكتروني عبر Supabase Auth. اضغط على Confirm email address في الرسالة، ثم ارجع إلى التطبيق للإكمال.',iConfirmed:'تأكدت، متابعة',resetSent:'أرسلنا رابط إعادة تعيين كلمة المرور إلى بريدك. افتحه ثم ارجع إلى التطبيق.',enterEmail:'أدخل بريدك الإلكتروني أولاً',invalidEmail:'البريد الإلكتروني غير صحيح',profileNeed:'المعلومات الشخصية مطلوبة، فنحتاجها إن أردت الانضمام إلى مسجد لاحقاً.',fullName:'الاسم الكامل',phone:'رقم الهاتف',city:'المدينة',cancel:'إلغاء',editProfile:'تعديل المعلومات الشخصية',changeEmail:'تغيير البريد الإلكتروني',changePass:'تغيير كلمة المرور',newEmail:'البريد الجديد',newPass:'كلمة المرور الجديدة (8 أحرف على الأقل)',newPassOk:'تم تغيير كلمة المرور',emailSent:'أرسلنا رسالة تأكيد إلى البريد الجديد',profSaved:'تم حفظ المعلومات',recoverTitle:'كلمة مرور جديدة',required:'جميع الحقول مطلوبة',passShort:'كلمة المرور 8 أحرف على الأقل',notConfirmed:'لم يتم تأكيد بريدك بعد. افتح الرسالة المرسلة إليك ثم حاول مجدداً',badLogin:'البريد أو كلمة المرور غير صحيحة',exists:'هذا البريد مسجّل بالفعل، سجّل الدخول بدلاً من إنشاء حساب',signedIn:'تم تسجيل الدخول',signedOut:'تم تسجيل الخروج، وبياناتك باقية على الجهاز'},
 en:{app:'Prayer Tracker',home:'Home',stats:'Statistics',settings:'Settings',today:'Today',expand:'Expand calendar',prev:'Previous',next:'Next',back:'Back',
  fajr:'Fajr',dhuhr:'Dhuhr',asr:'Asr',maghrib:'Maghrib',isha:'Isha',done:'Performance',makeup:'Makeup',missed:'Missed',
  monthly:'Monthly',annual:'Annual',unlogged:'Unlogged',auto:'Auto',skip:'Skip',start:'Get started',showWelcome:'Show welcome screen',futureLocked:'Future days can’t be logged',notifOff:'Notifications are off. Turn them on for this app in Settings',ntest:'Test notification',
@@ -30,7 +30,7 @@ en:{app:'Prayer Tracker',home:'Home',stats:'Statistics',settings:'Settings',toda
  data:'Data',export:'Export data',import:'Import data',about:'About',developer:'Developer',clear:'Clear all data',
  conflictTitle:'Data conflict',conflictBody:'{n} days have different statuses than your current data. What would you like to do?',useImported:'Use imported',keepMine:'Keep my data',cancel:'Cancel',
  clearTitle:'Clear all data?',clearBody:'All logs will be deleted from this device. This can’t be undone.',del:'Delete',imported:'Import complete',invalid:'Invalid file',permDenied:'Notifications are not allowed',
- reminderMsg:'Don’t forget to log today’s prayers',devName:'Ahmad Khaleel',bio:'Visual identity and personal website designer. I turn ideas into a clear, consistent visual presence, with identities and sites that help projects look professional.',version:'Version',close:'Close',noData:'No data',account:'Account',accountRow:'Sign in and sync',accOn:'Signed in',accOff:'Guest mode',accErr:'Sync error',accountHelp:'Sign in to sync your prayers across your devices. Your data always stays on your device too.',email:'Email',password:'Password',signIn:'Sign in',signUp:'Create account',signOut:'Sign out',syncNow:'Sync now',syncing:'Syncing…',authNeed:'Enter a valid email and password',authErr:'Couldn’t complete that. Check your details and connection',checkEmail:'Confirm your email, then sign in',otpBody:'We sent a 6-digit confirmation code to your email. Enter it here to activate your account.',codePh:'Code (6 digits)',verify:'Confirm',resendCode:'Resend code',back:'Back',forgotTitle:'Reset password',forgotBody:'Enter your email and we will send you a code to set a new password.',sendCode:'Send code',codeSentTo:'We sent the code to',savePass:'Save password',codeInvalid:'Enter the 6-digit code',codeSent:'Code sent to your email',confirmFirst:'Your email isn’t confirmed yet. Enter the code we sent you',signOutBody:'Your data stays on this device, and you can sign in again anytime.',clearConfirmTitle:'Confirm clearing',clearLocalConfirm:'This deletes the data on this device. This can’t be undone.',clearAllConfirm:'This permanently deletes your data on this device and in the cloud. This can’t be undone.',clearOk:'Clear',newBadge:'New: create an account',featureAccBody:'Create an account or sign in to keep your data safe and synced across your devices.',age:'Age',mosqueOpt:'Mosque (optional)',or:'or',google:'Continue with Google',qrSignup:'Sign up with QR',soon:'Not available yet',phoneInvalid:'Invalid phone number',ageInvalid:'Enter an age between 5 and 120',clearChoose:'Choose how to clear',clearSignedNote:'You are signed in: clearing only this device will restore its data from the cloud on the next sync.',clearLocal:'Clear this device only',clearAll:'Clear device and cloud',cleared:'Data cleared',deleteAccount:'Delete account',deleteAccountBody:'Your account and all your data in the cloud will be permanently deleted. This can’t be undone.',accountDeleted:'Account deleted',accSignUp:'Create account',accSignIn:'Sign in',login:'Sign in',create:'Create',passHint:'At least 8 characters',forgot:'Forgot password?',confirmSent:'A confirmation email was sent to your address by Supabase Auth. Tap “Confirm email address” in the email, then come back to the app to finish.',iConfirmed:'I confirmed, continue',resetSent:'We sent a password reset link to your email. Open it, then come back to the app.',enterEmail:'Enter your email first',invalidEmail:'Invalid email address',profileNeed:'Personal information is required. We need it if you want to join a mosque later.',fullName:'Full name',phone:'Phone number',city:'City',cancel:'Cancel',editProfile:'Edit personal information',changeEmail:'Change email',changePass:'Change password',newEmail:'New email',newPass:'New password (at least 8 characters)',newPassOk:'Password changed',emailSent:'We sent a confirmation to the new email',profSaved:'Information saved',recoverTitle:'New password',required:'All fields are required',passShort:'Password must be at least 8 characters',notConfirmed:'Your email isn’t confirmed yet. Open the email we sent you, then try again',badLogin:'Wrong email or password',exists:'This email is already registered. Sign in instead',signedIn:'Signed in',signedOut:'Signed out. Your data is still on this device'}
+ reminderMsg:'Don’t forget to log today’s prayers',devName:'Ahmad Khaleel',bio:'Visual identity and personal website designer. I turn ideas into a clear, consistent visual presence, with identities and sites that help projects look professional.',version:'Version',close:'Close',noData:'No data',account:'Account',accountRow:'Sign in and sync',accOn:'Signed in',accOff:'Guest mode',accErr:'Sync error',accountHelp:'Sign in to sync your prayers across your devices. Your data always stays on your device too.',email:'Email',password:'Password',signIn:'Sign in',signUp:'Create account',signOut:'Sign out',syncNow:'Sync now',syncing:'Syncing…',authNeed:'Enter a valid email and password',authErr:'Couldn’t complete that. Check your details and connection',checkEmail:'Confirm your email, then sign in',passPh:'8 or more characters',newPassPh:'New password (8 or more characters)',qrSoon:'Sign up with QR (coming soon)',myAccount:'My account',gateBody:'We sent a 6-digit code to your email. Enter it to continue.',changeEmailBody:'Enter the new email and we will send a confirmation code to it.',emailChanged:'Email changed',emailExists:'This email is already registered. We sent you a code to reset your password',avatarTitle:'Profile photo',pickPhoto:'Choose photo',photoSaved:'Photo saved',photoTooBig:'Photo is larger than 2 MB',otpBody:'We sent a 6-digit confirmation code to your email. Enter it here to activate your account.',codePh:'Code (6 digits)',verify:'Confirm',resendCode:'Resend code',back:'Back',forgotTitle:'Reset password',forgotBody:'Enter your email and we will send you a code to set a new password.',sendCode:'Send code',codeSentTo:'We sent the code to',savePass:'Save password',codeInvalid:'Enter the 6-digit code',codeSent:'Code sent to your email',confirmFirst:'Your email isn’t confirmed yet. Enter the code we sent you',signOutBody:'Your data stays on this device, and you can sign in again anytime.',clearConfirmTitle:'Confirm clearing',clearLocalConfirm:'This deletes the data on this device. This can’t be undone.',clearAllConfirm:'This permanently deletes your data on this device and in the cloud. This can’t be undone.',clearOk:'Clear',newBadge:'New: create an account',featureAccBody:'Create an account or sign in to keep your data safe and synced across your devices.',age:'Age',mosqueOpt:'Mosque (optional)',or:'or',google:'Continue with Google',qrSignup:'Sign up with QR',soon:'Not available yet',phoneInvalid:'Invalid phone number',ageInvalid:'Enter an age between 5 and 120',clearChoose:'Choose how to clear',clearSignedNote:'You are signed in: clearing only this device will restore its data from the cloud on the next sync.',clearLocal:'Clear this device only',clearAll:'Clear device and cloud',cleared:'Data cleared',deleteAccount:'Delete account',deleteAccountBody:'Your account and all your data in the cloud will be permanently deleted. This can’t be undone.',accountDeleted:'Account deleted',accSignUp:'Create account',accSignIn:'Sign in',login:'Sign in',create:'Create',passHint:'At least 8 characters',forgot:'Forgot password?',confirmSent:'A confirmation email was sent to your address by Supabase Auth. Tap “Confirm email address” in the email, then come back to the app to finish.',iConfirmed:'I confirmed, continue',resetSent:'We sent a password reset link to your email. Open it, then come back to the app.',enterEmail:'Enter your email first',invalidEmail:'Invalid email address',profileNeed:'Personal information is required. We need it if you want to join a mosque later.',fullName:'Full name',phone:'Phone number',city:'City',cancel:'Cancel',editProfile:'Edit personal information',changeEmail:'Change email',changePass:'Change password',newEmail:'New email',newPass:'New password (at least 8 characters)',newPassOk:'Password changed',emailSent:'We sent a confirmation to the new email',profSaved:'Information saved',recoverTitle:'New password',required:'All fields are required',passShort:'Password must be at least 8 characters',notConfirmed:'Your email isn’t confirmed yet. Open the email we sent you, then try again',badLogin:'Wrong email or password',exists:'This email is already registered. Sign in instead',signedIn:'Signed in',signedOut:'Signed out. Your data is still on this device'}
 };
 const AB=window.AndroidBridge||null,LINKS={share:'',rate:'',update:''},MAIL='Ahmd_Khleel@proton.me',WA='963964682330',VERSION='3.0.0',d=S.load(),set=d.settings,save=()=>{S.save(d);syncDay();Cloud.schedule()};
 let sel=new Date(),exp=false,mode='month',anchor=new Date(),view='home';sel.setHours(0,0,0,0);
@@ -242,95 +242,116 @@ function devModal(){
   const U='Ahmd_Khleel',soc=[['logo-ig','https://instagram.com/'+U,'Instagram'],['logo-yt','https://youtube.com/@'+U,'YouTube'],['logo-tg','https://t.me/'+U,'Telegram'],['logo-x','https://x.com/'+U,'X']];
   modal(`<div class="photo" role="img" aria-label="${t('devName')}"></div><div class="center"><h2>${t('devName')}</h2><span class="tag">${t('role')}</span></div><p class="muted c">${t('bio')}</p><div class="center"><span class="handle">@${U}</span></div><div class="soc">${soc.map(([i,u,n])=>`<a class="cib" href="${u}" target="_blank" rel="noopener" aria-label="${n}">${icon(i)}</a>`).join('')}</div><a class="pill wide" href="https://AhmadKhalel.com" target="_blank" rel="noopener">AhmadKhalel.com</a><p class="muted c">${t('devCta')}</p><a class="pill sec mail" href="mailto:${MAIL}">${icon('mail')}<span>${MAIL}</span></a><button class="pill sec" data-close>${t('close')}</button>`);
 }
-let cst='out',accUI={mode:'up',sent:false,editing:false,forgot:null,email:''};
+let cst='out',accUI={mode:'up',sent:false,forgot:null,email:'',avatar:null};
 const authMsg=err=>{const m=(err&&err.message)||'';return /not confirmed/i.test(m)?t('notConfirmed'):/invalid login/i.test(m)?t('badLogin'):/already (been )?registered/i.test(m)?t('exists'):t('authErr')+(m?': '+m:'')};
 const emOK=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 const CC=[['+963','سوريا'],['+966','السعودية'],['+971','الإمارات'],['+20','مصر'],['+962','الأردن'],['+961','لبنان'],['+964','العراق'],['+970','فلسطين'],['+968','عُمان'],['+974','قطر'],['+973','البحرين'],['+965','الكويت'],['+967','اليمن'],['+249','السودان'],['+218','ليبيا'],['+216','تونس'],['+213','الجزائر'],['+212','المغرب'],['+90','تركيا'],['+49','ألمانيا'],['+44','بريطانيا'],['+33','فرنسا'],['+1','أمريكا / كندا']];
 const splitPhone=v=>{const c=CC.map(x=>x[0]).filter(x=>String(v||'').startsWith(x)).sort((x,y)=>y.length-x.length)[0]||'+963';return{cc:c,num:String(v||'').slice(c.length)}};
-function profFormHTML(req){
-  const p=Cloud.profile()||{},ph=splitPhone(p.phone);
-  const opts=CC.map(([c,n])=>`<option value="${c}"${c===ph.cc?' selected':''}>${c} ${n}</option>`).join('');
-  return `<div class="group acc"><p class="muted c">${t('profileNeed')}</p>`+
-   `<input id="p-name" placeholder="${t('fullName')}" value="${p.name||''}" autocomplete="name">`+
-   `<div class="phonerow"><select id="p-cc" dir="ltr">${opts}</select><input id="p-phone" type="tel" inputmode="tel" placeholder="${t('phone')}" value="${ph.num}" dir="ltr"></div>`+
-   `<input id="p-age" type="number" inputmode="numeric" min="5" max="120" placeholder="${t('age')}" value="${p.age||''}">`+
-   `<input id="p-mosque" placeholder="${t('mosqueOpt')}" value="${p.mosque||''}">`+
-   `<button class="pill" data-acc="saveprof">${t('save')}</button>${req?'':`<button class="pill sec" data-acc="cancelprof">${t('cancel')}</button>`}</div>`;
-}
+const GOOGLE_G='<svg class="gicon" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C41 35.4 44 30.2 44 24c0-1.3-.1-2.4-.4-3.9z"/></svg>';
+const topRow=()=>`<div class="shead"><button class="cib" data-acc="back" aria-label="${t('back')}"><i data-ic="back mirror"></i></button></div>`;
 const accRow=(a,ic,label,val='',cls='')=>`<button class="row${cls?' '+cls:''}" data-acc="${a}"><i data-ic="${ic}"></i><span class="grow">${label}</span>${val?`<span class="val">${val}</span>`:''}<i data-ic="chevron mirror"></i></button>`;
+function authFormHTML(){
+  const up=accUI.mode==='up';
+  return `<div class="group acc"><div class="seg auth-seg"><button data-acc-mode="up" class="${up?'on':''}">${t('accSignUp')}</button><button data-acc-mode="in" class="${up?'':'on'}">${t('accSignIn')}</button></div>`+
+    `<label class="field"><span class="fl">${t('email')}</span><input type="email" id="a-em" placeholder="username@gmail.com" autocomplete="email" dir="ltr" value="${accUI.email||''}"></label>`+
+    `<label class="field"><span class="fl">${t('password')}</span><input type="password" id="a-pw" placeholder="${t('passPh')}" autocomplete="${up?'new-password':'current-password'}" dir="ltr"></label>`+
+    (up?`<p class="muted small">${t('passHint')}</p>`:`<button class="link" data-acc="forgot">${t('forgot')}</button>`)+
+    `<button class="pill" data-acc="${up?'up':'in'}">${up?t('create'):t('login')}</button>`+
+    `<div class="ordsep">${t('or')}</div>`+
+    `<button class="pill sec gbtn" data-acc="google">${GOOGLE_G}<span>${t('google')}</span></button>`+
+    `<button class="pill sec" data-acc="qrsoon" disabled>${t('qrSoon')}</button></div>`;
+}
 function otpHTML(){
-  return `<div class="group acc"><p class="muted c">${t('otpBody')}</p><p class="c" dir="ltr"><b>${accUI.email}</b></p>`+
+  return `<div class="group acc">${topRow()}<p class="muted c">${t('otpBody')}</p><p class="c" dir="ltr"><b>${accUI.email}</b></p>`+
     `<input id="a-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="${t('codePh')}" dir="ltr" class="code">`+
-    `<button class="pill" data-acc="verify">${t('verify')}</button>`+
-    `<button class="link" data-acc="resend">${t('resendCode')}</button>`+
-    `<button class="link" data-acc="back">${t('back')}</button></div>`;
+    `<button class="pill" data-acc="verify">${t('verify')}</button><button class="link" data-acc="resend">${t('resendCode')}</button></div>`;
 }
 function forgotHTML(){
   const f=accUI.forgot;
-  if(f.step===0)return `<div class="group acc"><h3 class="c">${t('forgotTitle')}</h3><p class="muted c">${t('forgotBody')}</p>`+
-    `<input type="email" id="a-em" placeholder="${t('email')}" autocomplete="email" dir="ltr" value="${accUI.email||''}">`+
-    `<button class="pill" data-acc="sendcode">${t('sendCode')}</button><button class="link" data-acc="back">${t('back')}</button></div>`;
-  return `<div class="group acc"><p class="muted c">${t('codeSentTo')}</p><p class="c" dir="ltr"><b>${f.email}</b></p>`+
+  if(f.step===0)return `<div class="group acc">${topRow()}<h3 class="c">${t('forgotTitle')}</h3><p class="muted c">${t('forgotBody')}</p>`+
+    `<label class="field"><span class="fl">${t('email')}</span><input type="email" id="a-em" placeholder="username@gmail.com" autocomplete="email" dir="ltr" value="${f.email||''}"></label>`+
+    `<button class="pill" data-acc="sendcode">${t('sendCode')}</button></div>`;
+  return `<div class="group acc">${topRow()}<p class="muted c">${t('codeSentTo')}</p><p class="c" dir="ltr"><b>${f.email}</b></p>`+
     `<input id="a-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="${t('codePh')}" dir="ltr" class="code">`+
-    `<input type="password" id="a-npw" placeholder="${t('newPass')}" autocomplete="new-password" dir="ltr">`+
-    `<button class="pill" data-acc="resetpw">${t('savePass')}</button>`+
-    `<button class="link" data-acc="sendcode">${t('resendCode')}</button><button class="link" data-acc="back">${t('back')}</button></div>`;
+    `<input type="password" id="a-npw" placeholder="${t('newPassPh')}" autocomplete="new-password" dir="ltr">`+
+    `<button class="pill" data-acc="resetpw">${t('savePass')}</button><button class="link" data-acc="sendcode">${t('resendCode')}</button></div>`;
 }
 function accountHTML(){
   const em=Cloud.account();
   if(!em){
     if(accUI.forgot)return forgotHTML();
     if(accUI.sent)return otpHTML();
-    const up=accUI.mode==='up';
-    return `<div class="group acc"><div class="seg"><button data-acc-mode="up" class="${up?'on':''}">${t('accSignUp')}</button><button data-acc-mode="in" class="${up?'':'on'}">${t('accSignIn')}</button></div>`+
-      `<input type="email" id="a-em" placeholder="${t('email')}" autocomplete="email" dir="ltr" value="${accUI.email||''}">`+
-      `<input type="password" id="a-pw" placeholder="${t('password')}" autocomplete="${up?'new-password':'current-password'}" dir="ltr">`+
-      (up?`<p class="muted">${t('passHint')}</p>`:`<button class="link" data-acc="forgot">${t('forgot')}</button>`)+
-      `<button class="pill" data-acc="${up?'up':'in'}">${up?t('create'):t('login')}</button>`+
-      `<div class="ordsep">${t('or')}</div>`+
-      `<button class="pill sec" data-acc="google">${t('google')}</button>`+
-      `<button class="pill sec" data-acc="qrsoon">${t('qrSignup')}</button></div>`;
+    return authFormHTML();
   }
-  if(!Cloud.profileComplete())return profFormHTML(true);
-  const p=Cloud.profile();
+  const ini=(em||'?').charAt(0).toUpperCase();
   const st=cst==='error'?t('accErr'):cst==='syncing'?t('syncing'):'';
-  return `<div class="group"><div class="row"><i data-ic="user"></i><span class="grow"><b>${p.name}</b><small dir="ltr">${em}</small></span></div></div>`+
-    `<div class="group">${accRow('edit','edit',t('editProfile'))}${accRow('cem','mail',t('changeEmail'))}${accRow('cpw','lock',t('changePass'))}</div>`+
+  return `<div class="group"><button class="row avrow" data-acc="avatar"><span class="avatar">${accUI.avatar?`<img src="${accUI.avatar}" alt="">`:`<span>${ini}</span>`}</span><span class="grow"><b>${t('myAccount')}</b><small dir="ltr">${em}</small></span><i data-ic="chevron mirror"></i></button></div>`+
+    `<div class="group">${accRow('cem','mail',t('changeEmail'))}${accRow('cpw','lock',t('changePass'))}</div>`+
     `<div class="group">${accRow('sync','refresh',t('syncNow'),st)}</div>`+
     `<div class="group">${accRow('out','logout',t('signOut'))}${accRow('del','trash',t('deleteAccount'),'','bad')}</div>`;
 }
 function renderAcc(){const el=$('#acct');if(!el)return;if(!Cloud.available){el.innerHTML='';return}el.innerHTML=accountHTML();icons(el)}
-let accSheet=null,profModal=null;
+let accSheet=null;
 const setBusy=(btn,on)=>{if(!btn||!btn.isConnected)return;if(on){btn.dataset.label=btn.innerHTML;btn.disabled=true;btn.classList.add('busy');btn.innerHTML='<span class="spin"></span>'}else{btn.disabled=false;btn.classList.remove('busy');btn.innerHTML=btn.dataset.label||btn.innerHTML}};
 async function accRun(x,btn){setBusy(btn,true);try{await accAction(x)}finally{setBusy(btn,false)}}
-function goProfile(){if(accSheet){accSheet.close();accSheet=null}show('profile')}
+async function loadAvatar(){try{accUI.avatar=await Cloud.avatarUrl();renderAcc()}catch(e){}}
+function goProfile(){if(accSheet){accSheet.close();accSheet=null}show('profile');loadAvatar()}
+// Code-confirmed actions: sends a 6-digit code to the account email, then runs onOk(code, dialog) when confirmed
+function codeGate(title,sendFn,onOk,extra=''){
+  const m=modal(`<div class="shead"><button class="cib" data-close aria-label="${t('back')}"><i data-ic="back mirror"></i></button></div><h2>${title}</h2><p class="muted c">${t('gateBody')}</p>${extra}`+
+    `<input id="g-code" inputmode="numeric" maxlength="6" placeholder="${t('codePh')}" dir="ltr" class="code"><div class="stack"><button class="pill" data-x="ok">${t('verify')}</button><button class="link" data-x="resend">${t('resendCode')}</button></div>`);
+  icons(m.el);
+  (async()=>{try{await sendFn();toast(t('codeSent'))}catch(err){toast(authMsg(err))}})();
+  m.el.addEventListener('click',async e=>{
+    const b=e.target.closest('[data-x]');if(!b)return;
+    if(b.dataset.x==='resend'){try{await sendFn();toast(t('codeSent'))}catch(err){toast(authMsg(err))}return}
+    const c=$('#g-code',m.el).value.trim();
+    if(!/^\d{6}$/.test(c))return toast(t('codeInvalid'));
+    setBusy(b,true);
+    try{await onOk(c,m.el);m.close()}catch(err){setBusy(b,false);toast(authMsg(err))}
+  });
+}
 async function accAuthAction(x){
   const ev=($('#a-em')?$('#a-em').value:'').trim(),pv=$('#a-pw')?$('#a-pw').value:'';
   switch(x){
-    case 'qrsoon': toast(t('soon')); return true;
     case 'google':{
       const url=await Cloud.googleUrl();
       if(window.AndroidBridge&&AndroidBridge.openUrl)AndroidBridge.openUrl(url);else location.href=url;
       return true;
     }
-    case 'up':
-      if(!emOK(ev))return toast(t('invalidEmail')), true;
-      if(pv.length<8)return toast(t('passShort')), true;
-      {const r=await Cloud.signUp(ev,pv);
-       if(r.confirm){accUI.email=ev;accUI.sent=true;renderAcc()}
-       else{await Cloud.refresh();toast(t('signedIn'));goProfile()}}
-      return true;
-    case 'in':
-      if(!emOK(ev)||!pv)return toast(t('authNeed')), true;
+    case 'up':{
+      if(!emOK(ev))return toast(t('invalidEmail')),true;
+      if(pv.length<8)return toast(t('passShort')),true;
+      accUI.email=ev;
+      try{
+        const r=await Cloud.signUp(ev,pv);
+        if(r.confirm){accUI.sent=true;renderAcc();return true}
+        await Cloud.refresh();toast(t('signedIn'));goProfile();return true;
+      }catch(err){
+        const msg=(err&&err.message)||'';
+        if(!/already/i.test(msg))throw err;
+        // the email already has an account: sign in if the password matches, otherwise send a reset code
+        try{await Cloud.signIn(ev,pv);await Cloud.refresh();toast(t('signedIn'));goProfile()}
+        catch(e2){
+          if(/not confirmed/i.test((e2&&e2.message)||'')){accUI.sent=true;renderAcc();return true}
+          await Cloud.sendResetCode(ev);accUI.forgot={step:1,email:ev};renderAcc();toast(t('emailExists'));
+        }
+        return true;
+      }
+    }
+    case 'in':{
+      if(!emOK(ev)||!pv)return toast(t('authNeed')),true;
+      accUI.email=ev;
       try{await Cloud.signIn(ev,pv)}
       catch(err){
-        if(/not confirmed/i.test((err&&err.message)||'')){accUI.email=ev;accUI.sent=true;renderAcc();toast(t('confirmFirst'));return true}
+        if(/not confirmed/i.test((err&&err.message)||'')){accUI.sent=true;renderAcc();toast(t('confirmFirst'));return true}
         throw err;
       }
       await Cloud.refresh();toast(t('signedIn'));goProfile();return true;
+    }
     case 'verify':{
       const c=($('#a-code')?$('#a-code').value:'').trim();
-      if(!/^\d{6}$/.test(c))return toast(t('codeInvalid')), true;
+      if(!/^\d{6}$/.test(c))return toast(t('codeInvalid')),true;
       await Cloud.verifySignup(accUI.email,c);
       accUI.sent=false;toast(t('signedIn'));goProfile();return true;
     }
@@ -342,14 +363,14 @@ async function accAuthAction(x){
       accUI.forgot={step:0,email:ev};renderAcc();return true;
     case 'sendcode':{
       const v=ev||(accUI.forgot&&accUI.forgot.email)||'';
-      if(!emOK(v))return toast(t('enterEmail')), true;
+      if(!emOK(v))return toast(t('enterEmail')),true;
       await Cloud.sendResetCode(v);
       accUI.forgot={step:1,email:v};toast(t('codeSent'));renderAcc();return true;
     }
     case 'resetpw':{
       const c=($('#a-code')?$('#a-code').value:'').trim(),np=$('#a-npw')?$('#a-npw').value:'';
-      if(!/^\d{6}$/.test(c))return toast(t('codeInvalid')), true;
-      if(np.length<8)return toast(t('passShort')), true;
+      if(!/^\d{6}$/.test(c))return toast(t('codeInvalid')),true;
+      if(np.length<8)return toast(t('passShort')),true;
       await Cloud.verifyRecovery(accUI.forgot.email,c);
       await Cloud.setPassword(np);
       accUI.forgot=null;toast(t('newPassOk'));goProfile();return true;
@@ -359,67 +380,57 @@ async function accAuthAction(x){
 }
 async function accAction(x){
   if(await accAuthAction(x).catch(err=>{toast(authMsg(err));return true}))return;
-  const ev=($('#a-em')?$('#a-em').value:'').trim(),pv=$('#a-pw')?$('#a-pw').value:'';
   try{
-    if(x==='google'||x==='qrsoon')return toast(t('soon'));
-    if(x==='up'){
-      if(!emOK(ev))return toast(t('invalidEmail'));
-      if(pv.length<8)return toast(t('passShort'));
-      const r=await Cloud.signUp(ev,pv);
-      if(r.confirm){accUI.sent=true;renderAcc();return}
-      await Cloud.refresh();toast(t('signedIn'));return goProfile();
-    }
-    if(x==='in'){
-      if(!emOK(ev)||!pv)return toast(t('authNeed'));
-      await Cloud.signIn(ev,pv);await Cloud.refresh();toast(t('signedIn'));return goProfile();
-    }
-    if(x==='forgot'){if(!emOK(ev))return toast(t('enterEmail'));await Cloud.resetPassword(ev);return toast(t('resetSent'))}
-    if(x==='iconf'){if(!(await Cloud.refresh()))return toast(t('checkEmail'));accUI.sent=false;return goProfile()}
-    if(x==='saveprof'){
-      const n=$('#p-name').value.trim(),cc=$('#p-cc').value,num=$('#p-phone').value.replace(/\D/g,'').replace(/^0+/,''),age=$('#p-age').value.trim(),mo=$('#p-mosque').value.trim();
-      if(!n||!num||!age)return toast(t('required'));
-      if(num.length<6||num.length>12)return toast(t('phoneInvalid'));
-      if(!/^\d+$/.test(age)||+age<5||+age>120)return toast(t('ageInvalid'));
-      await Cloud.saveProfile({name:n,phone:cc+num,age:+age,mosque:mo});
-      if(profModal){profModal.close();profModal=null}
-      toast(t('profSaved'));return renderAcc();
-    }
-    if(x==='cancelprof'){if(profModal){profModal.close();profModal=null}return}
-    if(x==='edit'){
-      const m=modal(`<h2>${t('editProfile')}</h2><div class="pfbody"></div>`);
-      const body=$('.pfbody',m.el);body.innerHTML=profFormHTML(false);icons(body);
-      profModal=m;
-      m.el.addEventListener('click',e=>{const b=e.target.closest('[data-acc]');if(b)accRun(b.dataset.acc,b)});
+    if(x==='avatar'){
+      const m=modal(`<h2>${t('avatarTitle')}</h2><div class="avbig">${accUI.avatar?`<img src="${accUI.avatar}" alt="">`:`<span>${(Cloud.account()||'?').charAt(0).toUpperCase()}</span>`}</div><input type="file" id="av-file" accept="image/png,image/jpeg,image/webp" hidden><div class="stack"><button class="pill" data-x="pick">${t('pickPhoto')}</button><button class="pill sec" data-close>${t('cancel')}</button></div>`);
+      m.el.addEventListener('click',async e=>{
+        if(e.target.closest('[data-x="pick"]'))return $('#av-file',m.el).click();
+      });
+      $('#av-file',m.el).addEventListener('change',async e=>{
+        const f=e.target.files&&e.target.files[0];if(!f)return;
+        if(f.size>2*1024*1024)return toast(t('photoTooBig'));
+        try{accUI.avatar=await Cloud.uploadAvatar(f);m.close();renderAcc();toast(t('photoSaved'))}catch(err){toast(authMsg(err))}
+      });
       return;
     }
     if(x==='sync'){Cloud.run();return toast(t('syncing'))}
     if(x==='out'){
       const m=modal(`<h2>${t('signOut')}</h2><p class="muted">${t('signOutBody')}</p><div class="stack"><button class="pill bad" data-x>${t('signOut')}</button><button class="pill sec" data-close>${t('cancel')}</button></div>`);
       m.el.addEventListener('click',async e=>{
-        const b=e.target.closest('[data-x]');if(!b)return;
-        setBusy(b,true);
-        try{await Cloud.signOut();m.close();accUI={mode:'in',sent:false,editing:false};if(view==='profile')show('settings');else renderAcc();toast(t('signedOut'))}
-        catch(err){setBusy(b,false);toast(authMsg(err))}
-      });
-      return;
-    }
-    if(x==='del'){
-      const m=modal(`<h2>${t('deleteAccount')}</h2><p class="muted">${t('deleteAccountBody')}</p><div class="stack"><button class="pill bad" data-x>${t('deleteAccount')}</button><button class="pill sec" data-close>${t('cancel')}</button></div>`);
-      m.el.addEventListener('click',async e=>{
         const b=e.target.closest('[data-x]');if(!b)return;setBusy(b,true);
-        try{await Cloud.deleteAccount();m.close();accUI={mode:'up',sent:false,editing:false};if(view==='profile')show('settings');else renderAcc();toast(t('accountDeleted'))}
+        try{await Cloud.signOut();m.close();accUI={mode:'in',sent:false,forgot:null,email:'',avatar:null};if(view==='profile')show('settings');else renderAcc();toast(t('signedOut'))}
         catch(err){setBusy(b,false);toast(authMsg(err))}
       });
       return;
     }
     if(x==='cem'){
-      const m=modal(`<h2>${t('changeEmail')}</h2><input type="email" id="ne" placeholder="${t('newEmail')}" dir="ltr"><div class="stack"><button class="pill" data-x>${t('save')}</button><button class="pill sec" data-close>${t('cancel')}</button></div>`);
-      m.el.addEventListener('click',async e=>{const b=e.target.closest('[data-x]');if(!b)return;const v=$('#ne',m.el).value.trim();if(!emOK(v))return toast(t('invalidEmail'));setBusy(b,true);try{await Cloud.changeEmail(v);m.close();toast(t('emailSent'))}catch(err){setBusy(b,false);toast(authMsg(err))}});
+      const m=modal(`<div class="shead"><button class="cib" data-close aria-label="${t('back')}"><i data-ic="back mirror"></i></button></div><h2>${t('changeEmail')}</h2><p class="muted c">${t('changeEmailBody')}</p><input type="email" id="ne" placeholder="username@gmail.com" dir="ltr"><div class="stack"><button class="pill" data-x>${t('sendCode')}</button></div>`);
+      icons(m.el);
+      m.el.addEventListener('click',async e=>{
+        const b=e.target.closest('[data-x]');if(!b)return;
+        const v=$('#ne',m.el).value.trim();if(!emOK(v))return toast(t('invalidEmail'));
+        setBusy(b,true);
+        try{await Cloud.changeEmail(v);m.close();
+          codeGate(t('changeEmail'),async()=>{},async c=>{await Cloud.verifyEmailChange(v,c);toast(t('emailChanged'));renderAcc()});
+        }catch(err){setBusy(b,false);toast(authMsg(err))}
+      });
       return;
     }
     if(x==='cpw'){
-      const m=modal(`<h2>${t('changePass')}</h2><input type="password" id="np" placeholder="${t('newPass')}" autocomplete="new-password" dir="ltr"><div class="stack"><button class="pill" data-x>${t('save')}</button><button class="pill sec" data-close>${t('cancel')}</button></div>`);
-      m.el.addEventListener('click',async e=>{const b=e.target.closest('[data-x]');if(!b)return;const v=$('#np',m.el).value;if(v.length<8)return toast(t('passShort'));setBusy(b,true);try{await Cloud.setPassword(v);m.close();toast(t('newPassOk'))}catch(err){setBusy(b,false);toast(authMsg(err))}});
+      const em=Cloud.account();
+      codeGate(t('changePass'),()=>Cloud.sendResetCode(em),async(c,el)=>{
+        const np=$('#g-npw',el).value;if(np.length<8)throw new Error(t('passShort'));
+        await Cloud.verifyRecovery(em,c);await Cloud.setPassword(np);toast(t('newPassOk'));
+      },`<input type="password" id="g-npw" placeholder="${t('newPassPh')}" autocomplete="new-password" dir="ltr">`);
+      return;
+    }
+    if(x==='del'){
+      const em=Cloud.account();
+      codeGate(t('deleteAccount'),()=>Cloud.sendResetCode(em),async c=>{
+        await Cloud.verifyRecovery(em,c);await Cloud.deleteAccount();
+        accUI={mode:'up',sent:false,forgot:null,email:'',avatar:null};
+        if(view==='profile')show('settings');else renderAcc();toast(t('accountDeleted'));
+      },`<p class="muted c">${t('deleteAccountBody')}</p>`);
       return;
     }
   }catch(err){toast(authMsg(err))}
@@ -530,7 +541,7 @@ window.handleBack=()=>{if($('#welcome')){closeWelcome();return true}const s=$$('
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 if(AB&&!LINKS.update){const r=$('[data-act="update"]');if(r)r.remove()}
 window.addEventListener('languagechange',()=>{if(set.lang==='auto'){applyLang();render()}});
-Cloud.start({getLogs:()=>d.logs,setLogs:l=>{d.logs=l;S.save(d);syncDay();render()},recovery:()=>recoveryModal(),state:(s)=>{cst=s;if(s==='linkerr')toast(t('authErr'));if(view==='settings')renderSettings();if(view==='profile')renderAcc()}});
+Cloud.start({getLogs:()=>d.logs,setLogs:l=>{d.logs=l;S.save(d);syncDay();render()},recovery:()=>recoveryModal(),state:(s)=>{cst=s;if(s==='linkerr')toast(t('authErr'));if(s==='in'&&accSheet)return goProfile();if(view==='settings')renderSettings();if(view==='profile')renderAcc()}});
 if(!set.v3){if(!set.accent||set.accent.toLowerCase()==='#c96f4f')set.accent='#3FAE8C';set.v3=true}
 icons();applyLang();applyTheme();applyAccent();autoMiss();show('home');arm();midnight();welcome();if(set.onboarded&&!set.seenAcct)featureScreen();if($('#r-ntest'))$('#r-ntest').hidden=!AB;document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(autoMiss())render();Cloud.schedule(0)}});
 })();

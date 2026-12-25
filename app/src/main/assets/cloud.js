@@ -103,6 +103,22 @@ async function googleUrl(){
   if(error)throw error;
   return data.url;
 }
+async function verifyEmailChange(e,code){
+  const{error}=await sb.auth.verifyOtp({email:e,token:code,type:'email_change'});
+  if(error)throw error;
+  await refresh();
+}
+// Profile photo: private bucket, each user can only reach their own folder (see avatars policies)
+async function avatarUrl(){
+  if(!uid)return null;
+  const{data,error}=await sb.storage.from('avatars').createSignedUrl(uid+'/avatar.jpg',3600);
+  return error?null:data.signedUrl;
+}
+async function uploadAvatar(file){
+  const{error}=await sb.storage.from('avatars').upload(uid+'/avatar.jpg',file,{upsert:true,contentType:file.type});
+  if(error)throw error;
+  return avatarUrl();
+}
 async function resetPassword(e){
   const{error}=await sb.auth.resetPasswordForEmail(e);
   if(error)throw error;
@@ -180,5 +196,5 @@ async function start(h){
   if(email)schedule(500);
   window.addEventListener('online',()=>schedule(0));
 }
-return{start,schedule,run,signUp,signIn,verifySignup,resendSignup,sendResetCode,verifyRecovery,googleUrl,signOut,resetPassword,setPassword,changeEmail,saveProfile,profileComplete,profile:()=>profile,clearCloud,resetLocal,deleteAccount,handleLink,refresh,account:()=>email,available:!!sb};
+return{start,schedule,run,signUp,signIn,verifySignup,verifyEmailChange,avatarUrl,uploadAvatar,resendSignup,sendResetCode,verifyRecovery,googleUrl,signOut,resetPassword,setPassword,changeEmail,saveProfile,profileComplete,profile:()=>profile,clearCloud,resetLocal,deleteAccount,handleLink,refresh,account:()=>email,available:!!sb};
 })();
